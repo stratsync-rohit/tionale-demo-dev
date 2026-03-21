@@ -1,27 +1,73 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Index from "./pages/Index.tsx";
+import Inventory from "./pages/Inventory.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import Summary from "./pages/Summary.tsx";
+import Header from "@/components/Header.tsx";
+import ComingSoon from "./pages/ComingSoon.tsx";
+import React, { useRef, useEffect, useState } from "react";
+
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+const App = () => {
+  const [countryTime, setCountryTime] = useState("");
+  const [todayDate, setTodayDate] = useState("");
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  const getCountryTime = () =>
+    new Date().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    });
+
+  const getTodayDate = () =>
+    new Date().toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+
+  useEffect(() => {
+    setCountryTime(getCountryTime());
+    setTodayDate(getTodayDate());
+    intervalRef.current = setInterval(() => {
+      setCountryTime(getCountryTime());
+      setTodayDate(getTodayDate());
+    }, 1000);
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, []);
+
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const countryName = timeZone.split("/")[1] || "";
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <Header nData={todayDate} countryTime={countryTime} countryName={countryName} />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/inventory" element={<Inventory />} />
+            <Route path="/summary" element={<Summary />} />
+            <Route path="/customers" element={<ComingSoon />} />
+            <Route path="/suppliers" element={<ComingSoon />} />
+            <Route path="/brands" element={<ComingSoon />} />
+            <Route path="/" element={<Navigate to="/inventory" replace />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+};
 
 export default App;

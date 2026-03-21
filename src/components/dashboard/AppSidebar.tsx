@@ -1,68 +1,74 @@
+
 import { BarChart3, Package, Users, Truck, Tag, ChevronLeft, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import React from "react";
+import { useLocation } from "react-router-dom";
+
 
 const menuItems = [
-  { title: "Summary", icon: BarChart3 },
-  { title: "Inventory Report", icon: Package, active: true },
-  { title: "Customer Report", icon: Users },
-  { title: "Supplier Report", icon: Truck },
-  { title: "Brand Report", icon: Tag },
+  { title: "Summary", icon: BarChart3, path: "/summary" },
+  { title: "Inventory Report", icon: Package, path: "/inventory", active: true },
+  { title: "Customer Report", icon: Users, path: "/customers" },
+  { title: "Supplier Report", icon: Truck, path: "/suppliers" },
+  { title: "Brand Report", icon: Tag, path: "/brands" },
 ];
 
-export function AppSidebar() {
-  const [collapsed, setCollapsed] = useState(false);
-
+export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
+  const location = useLocation();
+  const currentPath = location.pathname;
   return (
     <aside
       className={`fixed left-0 top-0 h-screen flex flex-col transition-all duration-300 z-50 ${
         collapsed ? "w-16" : "w-60"
-      }`}
-      style={{ backgroundColor: "hsl(222, 47%, 11%)" }}
+      } bg-foreground text-foreground`}
+      style={{ backgroundColor: "hsl(var(--foreground))", color: "hsl(var(--foreground))" }}
     >
       {/* Logo */}
-      <div className="flex items-center gap-3 px-4 py-5 border-b border-white/10">
+      <div className="flex items-center gap-3 px-4 py-5 border-b border-border">
         <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-primary-foreground font-bold text-sm shrink-0">
           S
         </div>
         {!collapsed && (
           <div>
-            <div className="text-white font-semibold text-sm">StratSync</div>
-            <div className="text-white/50 text-xs">Reports & Analytics</div>
+            <div className="text-primary-foreground font-semibold text-sm">StratSync</div>
+            <div className="text-muted-foreground text-xs">Reports & Analytics</div>
           </div>
         )}
       </div>
 
       {/* Nav */}
       <nav className="flex-1 px-3 py-4 space-y-1">
-        {menuItems.map((item) => (
-          <button
-            key={item.title}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
-              item.active
-                ? "text-white font-medium"
-                : "text-white/60 hover:text-white/80 hover:bg-white/5"
-            }`}
-            style={item.active ? { backgroundColor: "hsl(217, 33%, 17%)" } : {}}
-          >
-            <item.icon className="w-4 h-4 shrink-0" />
-            {!collapsed && <span>{item.title}</span>}
-          </button>
-        ))}
+        {menuItems.map((item) => {
+          const isActive = currentPath === item.path;
+          return (
+            <a
+              key={item.title}
+              href={item.path}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors no-underline ${
+                isActive
+                  ? "bg-primary text-primary-foreground font-medium"
+                  : "text-muted-foreground hover:text-foreground hover:bg-accent"
+              }`}
+            >
+              <item.icon className="w-4 h-4 shrink-0" />
+              {!collapsed && <span>{item.title}</span>}
+            </a>
+          );
+        })}
       </nav>
 
       {/* Footer */}
-      <div className="px-4 py-4 border-t border-white/10">
+      <div className="px-4 py-4 border-t border-border">
         {!collapsed && (
           <>
-            <div className="text-white/40 text-xs">Pilot v1.0</div>
-            <div className="text-white/60 text-xs mt-0.5">Category Manager</div>
+            <div className="text-muted-foreground text-xs">Pilot v1.0</div>
+            <div className="text-muted-foreground text-xs mt-0.5">Category Manager</div>
           </>
         )}
       </div>
 
       {/* Collapse toggle */}
       <button
-        onClick={() => setCollapsed(!collapsed)}
+        onClick={onToggle}
         className="absolute -right-3 top-8 w-6 h-6 rounded-full bg-card border border-border shadow flex items-center justify-center hover:bg-muted transition-colors"
       >
         {collapsed ? <ChevronRight className="w-3 h-3" /> : <ChevronLeft className="w-3 h-3" />}

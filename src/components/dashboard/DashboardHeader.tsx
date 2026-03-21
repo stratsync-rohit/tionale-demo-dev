@@ -16,7 +16,7 @@ export function DashboardHeader() {
   }, []);
 
   return (
-    <header className="flex items-center justify-between py-4">
+    <header className="flex items-center justify-between py-4 bg-background border-b border-border">
       <div>
         <h1 className="text-xl font-semibold text-foreground">Inventory Report</h1>
         <div className="flex items-center gap-4 mt-1 text-sm text-muted-foreground">
