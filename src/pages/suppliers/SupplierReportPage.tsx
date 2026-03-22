@@ -9,9 +9,11 @@ const SupplierReportPage = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   return (
     <div className="client-theme min-h-full bg-background flex mt-8">
-      <AppSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed((c) => !c)} />
+      <div className="fixed left-0 top-0 h-full z-40">
+        <AppSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed((c) => !c)} />
+      </div>
       <main
-        className="flex-1 p-6 transition-all duration-300"
+        className="flex-1 p-6 transition-all duration-300 ml-0 md:ml-[240px]"
         style={{ marginLeft: sidebarCollapsed ? SIDEBAR_COLLAPSED_WIDTH : SIDEBAR_WIDTH }}
       >
         <div className="flex justify-between items-center mb-4">
@@ -20,7 +22,9 @@ const SupplierReportPage = () => {
             ⬇ Export
           </button>
         </div>
-        <SupplierTable />
+        <div className="w-full">
+          <SupplierTable />
+        </div>
       </main>
     </div>
   );

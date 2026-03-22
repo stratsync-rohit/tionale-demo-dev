@@ -1,5 +1,6 @@
+
+import React, { useState, useRef, useEffect } from "react";
 import { MoreHorizontal, ChevronDown, ChevronRight } from "lucide-react";
-import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const tableData = [
@@ -196,9 +197,8 @@ export function InventoryTable() {
           <tbody>
             <AnimatePresence>
               {tableData.map((row) => (
-                <>
+                <React.Fragment key={row.sku}>
                   <tr
-                    key={row.sku}
                     className={`border-b border-border/50 hover:bg-muted/30 transition-colors cursor-pointer ${
                       expandedRow === row.sku ? "bg-muted/30" : ""
                     }`}
@@ -238,7 +238,7 @@ export function InventoryTable() {
                     </td>
                   </tr>
                   {expandedRow === row.sku && <ExpandedRow key={`${row.sku}-expanded`} />}
-                </>
+                </React.Fragment>
               ))}
             </AnimatePresence>
           </tbody>

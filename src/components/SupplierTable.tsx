@@ -29,20 +29,20 @@ const data = [
 
 const SupplierTable = () => {
   return (
-    <div className="bg-card border rounded-xl">
-      <table className="w-full text-sm">
+    <div className="bg-card border rounded-xl overflow-x-auto">
+      <table className="w-full min-w-[700px] text-sm">
         <thead className="border-b text-muted-foreground">
           <tr>
-            <th className="p-4 text-left">Supplier</th>
-            <th>Geo</th>
-            <th>Reliability</th>
-            <th>Key Items</th>
-            <th>Business Value</th>
-            <th>PPO</th>
-            <th>CPO</th>
-            <th>COW</th>
-            <th>Mat. Score</th>
-            <th>Ship Time</th>
+            <th className="p-4 text-left min-w-[120px]">Supplier</th>
+            <th className="min-w-[80px]">Geo</th>
+            <th className="min-w-[100px]">Reliability</th>
+            <th className="min-w-[100px]">Key Items</th>
+            <th className="min-w-[120px]">Business Value</th>
+            <th className="min-w-[80px]">PPO</th>
+            <th className="min-w-[80px]">CPO</th>
+            <th className="min-w-[80px]">COW</th>
+            <th className="min-w-[100px]">Mat. Score</th>
+            <th className="min-w-[90px]">Ship Time</th>
           </tr>
         </thead>
         <tbody>

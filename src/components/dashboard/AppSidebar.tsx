@@ -48,6 +48,14 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
                   ? "bg-primary text-primary-foreground font-medium"
                   : "text-[hsl(var(--sidebar-foreground))] hover:bg-[hsl(var(--sidebar-accent))] hover:text-[hsl(var(--sidebar-accent-foreground))]"
               }`}
+              tabIndex={0}
+              onClick={() => {
+                if (collapsed) {
+                  setTimeout(() => {
+                    onToggle(); // auto-expand after navigation
+                  }, 200);
+                }
+              }}
             >
               <item.icon className="w-4 h-4 shrink-0" />
               {!collapsed && <span>{item.title}</span>}

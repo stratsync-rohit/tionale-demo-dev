@@ -13,15 +13,17 @@ const SIDEBAR_COLLAPSED_WIDTH = 64;
 const Summary = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   return (
-    <div className="client-theme min-h-full bg-background flex mt-8">
-      <AppSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed((c) => !c)} />
+    <div className="client-theme min-h-full bg-background flex flex-col md:flex-row mt-8">
+      <div className="fixed md:static left-0 top-0 h-full z-40 w-full md:w-auto">
+        <AppSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed((c) => !c)} />
+      </div>
       <main
-        className="flex-1 p-6 transition-all duration-300"
+        className="flex-1 p-2 md:p-6 transition-all duration-300 mt-16 md:mt-0 overflow-x-auto"
         style={{ marginLeft: sidebarCollapsed ? SIDEBAR_COLLAPSED_WIDTH : SIDEBAR_WIDTH }}
       >
-        <div className="space-y-6">
+        <div className="space-y-4 md:space-y-6">
           {/* TOP STATS */}
-          <div className="grid grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
             <StatCard
               title="SOs 0–30 days"
               value="Immediate action needed"
@@ -41,60 +43,48 @@ const Summary = () => {
               count="1"
             />
             <StatCard
-              title="Total SO Value"
-              value="$591K"
-              subtitle="Pending sales orders"
-              count="5"
+              title="Consignments"
+              value="In progress"
+              subtitle="2,000 total units"
+              count="2"
             />
             <StatCard
-              title="Total PO Value"
-              value="$746K"
-              subtitle="Pending purchase orders"
-              count="3"
+              title="Expiring Orders"
+              value="Check now"
+              subtitle="300 total units"
+              count="1"
             />
           </div>
-
-          {/* MAIN GRID */}
-          <div className="grid grid-cols-2 gap-6">
-            {/* LEFT */}
-            <div className="bg-card p-4 rounded-xl border">
-              <SectionHeader title="Expiring Sales Orders" count="8" icon="⚠️" />
-              <TableCard
-                headers={["Order", "Customer", "SKU", "Qty", "Expiry", "Bucket"]}
-                data={expiringOrders}
-                renderRow={(row) => (
-                  <>
-                    <td className="p-3">{row.order}</td>
-                    <td className="p-3">{row.customer}</td>
-                    <td className="p-3">{row.sku}</td>
-                    <td className="p-3">{row.qty}</td>
-                    <td className="p-3 text-destructive-foreground">{row.expiry}</td>
-                    <td className="p-3">
-                      <Badge text="0-30 days" type="red" />
-                    </td>
-                  </>
-                )}
-              />
-            </div>
-            {/* RIGHT */}
-            <div className="bg-card p-4 rounded-xl border">
-              <SectionHeader title="Consignment on the Way" count="3" icon="📦" />
-              <TableCard
-                headers={["SKU", "Description", "Units", "Value", "ETA", "Warehouse"]}
-                data={consignments}
-                renderRow={(row) => (
-                  <>
-                    <td className="p-3">{row.sku}</td>
-                    <td className="p-3">{row.desc}</td>
-                    <td className="p-3">{row.units}</td>
-                    <td className="p-3">{row.value}</td>
-                    <td className="p-3 text-success-foreground">{row.eta}</td>
-                    <td className="p-3">{row.warehouse}</td>
-                  </>
-                )}
-              />
-            </div>
-          </div>
+          <SectionHeader title="Expiring Orders" />
+          <TableCard
+            headers={["Order", "Customer", "SKU", "Qty", "Expiry", "Bucket"]}
+            data={expiringOrders}
+            renderRow={(row) => (
+              <>
+                <td className="p-3">{row.order}</td>
+                <td className="p-3">{row.customer}</td>
+                <td className="p-3">{row.sku}</td>
+                <td className="p-3">{row.qty}</td>
+                <td className="p-3">{row.expiry}</td>
+                <td className="p-3"><Badge text={row.bucket + ' days'} type="red" /></td>
+              </>
+            )}
+          />
+          <SectionHeader title="Consignments" />
+          <TableCard
+            headers={["SKU", "Description", "Units", "Value", "ETA", "Warehouse"]}
+            data={consignments}
+            renderRow={(row) => (
+              <>
+                <td className="p-3">{row.sku}</td>
+                <td className="p-3">{row.desc}</td>
+                <td className="p-3">{row.units}</td>
+                <td className="p-3">{row.value}</td>
+                <td className="p-3 text-success-foreground">{row.eta}</td>
+                <td className="p-3">{row.warehouse}</td>
+              </>
+            )}
+          />
 
           {/* BOTTOM ALERTS */}
           <div className="bg-card border border-warning p-4 rounded-xl flex justify-between">
