@@ -8,6 +8,9 @@ import NotFound from "./pages/NotFound.tsx";
 import Summary from "./pages/Summary.tsx";
 import Header from "@/components/Header.tsx";
 import ComingSoon from "./pages/ComingSoon.tsx";
+import CustomerReportPage from "./pages/customers/CustomerReportPage";
+import SupplierReportPage from "./pages/suppliers/SupplierReportPage";
+import BrandReportPage from "./pages/brands/BrandReportPage";
 import React, { useRef, useEffect, useState } from "react";
 
 
@@ -57,9 +60,9 @@ const App = () => {
           <Routes>
             <Route path="/inventory" element={<Inventory />} />
             <Route path="/summary" element={<Summary />} />
-            <Route path="/customers" element={<ComingSoon />} />
-            <Route path="/suppliers" element={<ComingSoon />} />
-            <Route path="/brands" element={<ComingSoon />} />
+            <Route path="/customers" element={<CustomerReportPage />} />
+            <Route path="/suppliers" element={<SupplierReportPage />} />
+            <Route path="/brands" element={<BrandReportPage />} />
             <Route path="/" element={<Navigate to="/inventory" replace />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />

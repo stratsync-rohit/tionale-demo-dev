@@ -19,8 +19,8 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
     <aside
       className={`fixed left-0 top-0 h-screen flex flex-col transition-all duration-300 z-50 ${
         collapsed ? "w-16" : "w-60"
-      } bg-foreground text-foreground`}
-      style={{ backgroundColor: "hsl(var(--foreground))", color: "hsl(var(--foreground))" }}
+      } bg-[hsl(var(--sidebar-background))] text-[hsl(var(--sidebar-foreground))]`}
+      style={{ backgroundColor: "hsl(var(--sidebar-background))", color: "hsl(var(--sidebar-foreground))" }}
     >
       {/* Logo */}
       <div className="flex items-center gap-3 px-4 py-5 border-b border-border">
@@ -29,8 +29,8 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
         </div>
         {!collapsed && (
           <div>
-            <div className="text-primary-foreground font-semibold text-sm">StratSync</div>
-            <div className="text-muted-foreground text-xs">Reports & Analytics</div>
+            <div className="font-semibold text-sm" style={{ color: 'hsl(var(--sidebar-highlight))' }}>StratSync</div>
+            <div className="text-xs" style={{ color: 'hsl(var(--sidebar-highlight))' }}>Reports & Analytics</div>
           </div>
         )}
       </div>
@@ -46,7 +46,7 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors no-underline ${
                 isActive
                   ? "bg-primary text-primary-foreground font-medium"
-                  : "text-muted-foreground hover:text-foreground hover:bg-accent"
+                  : "text-[hsl(var(--sidebar-foreground))] hover:bg-[hsl(var(--sidebar-accent))] hover:text-[hsl(var(--sidebar-accent-foreground))]"
               }`}
             >
               <item.icon className="w-4 h-4 shrink-0" />
@@ -60,8 +60,8 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
       <div className="px-4 py-4 border-t border-border">
         {!collapsed && (
           <>
-            <div className="text-muted-foreground text-xs">Pilot v1.0</div>
-            <div className="text-muted-foreground text-xs mt-0.5">Category Manager</div>
+            <div className="text-xs" style={{ color: 'hsl(var(--sidebar-highlight))' }}>Pilot v1.0</div>
+            <div className="text-xs mt-0.5" style={{ color: 'hsl(var(--sidebar-highlight))' }}>Category Manager</div>
           </>
         )}
       </div>
