@@ -6,7 +6,7 @@ import type { RootState, AppDispatch } from "../../store";
 
 // --- Redux slice for alert section ---
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import api from "../../api";
+import api from "../../api/api";
 
 export const fetchAlertItems = createAsyncThunk("alert/fetchAlertItems", async () => {
   const res = await api.get("/inventory/items_with_inventory_need");

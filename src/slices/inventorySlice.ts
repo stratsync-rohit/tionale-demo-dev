@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import api from "../api";
+import api from "../api/api";
 
 export const fetchInventory = createAsyncThunk("inventory/fetchInventory", async () => {
   const response = await api.get("/inventory/items_list");
