@@ -1,4 +1,12 @@
-const SectionCard = ({ title, headers, rows }) => {
+import React from "react";
+
+interface SectionCardProps {
+  title?: string;
+  headers: string[];
+  rows: (string | number)[][];
+}
+
+const SectionCard: React.FC<SectionCardProps> = ({ title, headers, rows }) => {
   return (
     <div>
       {title && (

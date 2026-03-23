@@ -12,7 +12,7 @@ const menuItems = [
   { title: "Brand Report", icon: Tag, path: "/brands" },
 ];
 
-export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
+export function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
   const location = useLocation();
   const currentPath = location.pathname;
   return (

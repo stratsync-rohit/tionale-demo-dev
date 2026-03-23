@@ -1,5 +1,5 @@
 import SupplierTable from "@/components/SupplierTable";
-import { AppSidebar } from "@/components/dashboard/AppSidebar";
+import { Sidebar } from "@/components/dashboard/Sidebar";
 import { useState } from "react";
 
 const SIDEBAR_WIDTH = 240;
@@ -10,7 +10,7 @@ const SupplierReportPage = () => {
   return (
     <div className="client-theme min-h-full bg-background flex mt-8">
       <div className="fixed left-0 top-0 h-full z-40">
-        <AppSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed((c) => !c)} />
+        <Sidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed((c) => !c)} />
       </div>
       <main
         className="flex-1 p-6 transition-all duration-300 ml-0 md:ml-[240px]"

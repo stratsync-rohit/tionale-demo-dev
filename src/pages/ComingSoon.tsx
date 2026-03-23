@@ -1,4 +1,4 @@
-import { AppSidebar } from "@/components/dashboard/AppSidebar";
+import { Sidebar } from "@/components/dashboard/Sidebar";
 import { useState } from "react";
 
 const SIDEBAR_WIDTH = 240;
@@ -8,7 +8,7 @@ const ComingSoon = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   return (
     <div className="min-h-screen bg-background flex">
-      <AppSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed((c) => !c)} />
+      <Sidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed((c) => !c)} />
       <main
         className="flex-1 p-6 flex items-center justify-center transition-all duration-300"
         style={{ marginLeft: sidebarCollapsed ? SIDEBAR_COLLAPSED_WIDTH : SIDEBAR_WIDTH }}

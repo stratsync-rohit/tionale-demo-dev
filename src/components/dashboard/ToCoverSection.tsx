@@ -1,36 +1,47 @@
+import React from "react";
+import { ShieldAlert } from "lucide-react";
+
 const rows = [
   {
     sku: "CD-SAU-50",
     desc: "Sauvage EDT 50ml",
     key: "H",
-    bucket: "0–30 days",
-    pso: 300,
-    sih: 50,
-    cow: 0,
-    toCover: 250,
-    pendingSOs: "3 orders",
+    buckets: [
+      { label: "0–30 days", pso: 100, sih: 120, cow: 0, toCover: 280 },
+      { label: "30–60 days", pso: 100, sih: 0, cow: 0, toCover: 100 },
+    ],
+    pending: "ORD-5501 · Duty Free DXB · 400u",
   },
   {
     sku: "HB-BTL-50",
     desc: "Boss Bottled EDT 50ml",
-    key: "M",
-    bucket: "30–60 days",
-    pso: 200,
-    sih: 80,
-    cow: 0,
-    toCover: 120,
-    pendingSOs: "2 orders",
+    key: "H",
+    buckets: [
+      { label: "0–30 days", pso: 100, sih: 80, cow: 0, toCover: 220 },
+      { label: "30–60 days", pso: 0, sih: 0, cow: 0, toCover: 100 },
+    ],
+    pending: "ORD-5520 · Al Shaya Perfumes · 300u",
+  },
+  {
+    sku: "CD-SAU-30",
+    desc: "Sauvage EDT 30ml",
+    key: "H",
+    buckets: [
+      { label: "0–30 days", pso: 300, sih: 50, cow: 0, toCover: 250 },
+    ],
+    pending: "ORD-5510 · Rivoli Group · 250u",
   },
 ];
 
 function KeyBadge({ level }: { level: string }) {
-  const styles: Record<string, string> = {
-    H: "bg-success/15 text-success",
-    M: "bg-warning/15 text-warning",
-    L: "bg-muted text-muted-foreground",
-  };
   return (
-    <span className={`px-2 py-0.5 rounded text-xs font-semibold ${styles[level] || styles.L}`}>
+    <span
+      className="px-2.5 py-1 rounded-full text-xs font-semibold"
+      style={{
+        background: "hsl(var(--success) / 0.15)",
+        color: "hsl(var(--success))",
+      }}
+    >
       {level}
     </span>
   );
@@ -40,53 +51,158 @@ function BucketBadge({ bucket }: { bucket: string }) {
   const isUrgent = bucket.includes("0–30");
   return (
     <span
-      className={`px-2 py-0.5 rounded-full text-xs font-medium ${
-        isUrgent ? "bg-destructive/15 text-destructive" : "bg-warning/15 text-warning"
-      }`}
+      className="px-3 py-1 rounded-full text-xs font-medium"
+      style={
+        isUrgent
+          ? {
+              background: "hsl(var(--destructive) / 0.15)",
+              color: "hsl(var(--destructive))",
+            }
+          : {
+              background: "hsl(var(--warning))",
+              color: "hsl(var(--warning-foreground))",
+            }
+      }
     >
       {bucket}
     </span>
   );
 }
 
-export function ToCoverSection() {
+export default function ToCoverSection() {
   return (
-    <div className="rounded-lg border border-border bg-card p-4">
-      <div className="flex items-center justify-between mb-3">
-        <span className="font-semibold text-sm text-foreground">To Cover / Buy — SKU Breakdown</span>
-        <span className="text-xs font-medium text-muted-foreground bg-muted px-2.5 py-1 rounded-full">
+    <div
+      className="rounded-xl border p-2"
+      style={{
+        background: "hsl(var(--secondary) / 0.4)",
+        borderColor: "hsl(var(--border))",
+      }}
+    >
+      {/* Header */}
+            
+      <div className="flex items-center justify-between mb-2">
+        <div
+          className="flex items-center gap-1.5 font-semibold text-xs"
+          style={{ color: "hsl(var(--primary))" }}
+        >
+          <ShieldAlert className="w-4 h-4" style={{ color: "hsl(var(--primary))" }} />
+          <span className="font-semibold text-xs text-foreground">TO COVER / BUY — SKU BREAKDOWN</span>
+        </div>
+        <div
+          className="font-semibold text-xs text-foreground"
+        >
           950 units total
-        </span>
+        </div>
       </div>
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="text-xs text-muted-foreground border-b border-border">
-              {["SKU", "Description", "Key", "Bucket", "PSO", "SiH", "COW", "To Cover", "Pending SOs"].map((h) => (
-                <th key={h} className="text-left py-2 pr-4 font-medium">{h}</th>
+
+      {/* Table */}
+      <div
+        className="rounded-lg overflow-hidden border"
+        style={{ borderColor: "hsl(var(--border))" }}
+      >
+        <table className="w-full text-xs border-collapse">
+          {/* Header */}
+          <thead
+            style={{ background: "hsl(var(--muted))", color: "hsl(var(--muted-foreground))" }}
+            className="text-[10px]"
+          >
+            <tr>
+              {[
+                "SKU",
+                "Description",
+                "Key",
+                "Bucket",
+                "PSO",
+                "SiH",
+                "COW",
+                "To Cover",
+                "Pending SOs",
+              ].map((h) => (
+                <th key={h} className="text-left px-2 py-2 font-medium">
+                  {h}
+                </th>
               ))}
             </tr>
           </thead>
+
           <tbody>
-            {rows.map((r) => (
-              <tr key={r.sku} className="border-b border-border/50 hover:bg-muted/50 transition-colors">
-                <td className="py-2.5 pr-4 font-mono text-xs">{r.sku}</td>
-                <td className="py-2.5 pr-4">{r.desc}</td>
-                <td className="py-2.5 pr-4"><KeyBadge level={r.key} /></td>
-                <td className="py-2.5 pr-4"><BucketBadge bucket={r.bucket} /></td>
-                <td className="py-2.5 pr-4">{r.pso}</td>
-                <td className="py-2.5 pr-4">{r.sih}</td>
-                <td className="py-2.5 pr-4">{r.cow || "—"}</td>
-                <td className="py-2.5 pr-4">
-                  <span className="text-destructive font-semibold">{r.toCover}</span>
-                </td>
-                <td className="py-2.5 pr-4">
-                  <span className="bg-primary/10 text-primary text-xs px-2 py-0.5 rounded-full font-medium">
-                    {r.pendingSOs}
-                  </span>
-                </td>
-              </tr>
-            ))}
+            {rows.map((item) =>
+              item.buckets.map((b, idx) => (
+                <tr
+                  key={item.sku + idx}
+                  style={{ background: "hsl(var(--card))", borderTop: "1px solid hsl(var(--border))" }}
+                >
+                  {/* SKU / DESC / KEY */}
+                  {idx === 0 && (
+                    <>
+                      <td
+                        rowSpan={item.buckets.length}
+                        className="px-2 py-3 font-mono text-[10px] align-middle"
+                        style={{ color: "hsl(var(--foreground))" }}
+                      >
+                        {item.sku}
+                      </td>
+
+                      <td
+                        rowSpan={item.buckets.length}
+                        className="px-2 py-3 align-middle text-[10px]"
+                        style={{ color: "hsl(var(--foreground))" }}
+                      >
+                        {item.desc}
+                      </td>
+
+                      <td
+                        rowSpan={item.buckets.length}
+                        className="px-2 py-3 align-middle"
+                      >
+                        <KeyBadge level={item.key} />
+                      </td>
+                    </>
+                  )}
+
+                  {/* Bucket + divider line */}
+                  <td className="px-2 py-2">
+                    <div className="flex items-center gap-2">
+                      <BucketBadge bucket={b.label} />
+                      {idx === 0 && item.buckets.length > 1 && (
+                        <div className="flex-1 h-px" style={{ background: "hsl(var(--border))" }}></div>
+                      )}
+                    </div>
+                  </td>
+
+                  {/* Numbers */}
+                  <td className="px-2 py-2 text-right text-[10px]" style={{ color: "hsl(var(--foreground))" }}>
+                    {b.pso}
+                  </td>
+                  <td className="px-2 py-2 text-right text-[10px]" style={{ color: "hsl(var(--foreground))" }}>
+                    {b.sih}
+                  </td>
+                  <td className="px-2 py-2 text-right text-[10px]" style={{ color: "hsl(var(--muted-foreground))" }}>
+                    {b.cow || "—"}
+                  </td>
+
+                  {/* To Cover */}
+                  <td className="px-2 py-2 text-right font-semibold text-[10px]" style={{ color: "hsl(var(--destructive))" }}>
+                    {b.toCover}
+                  </td>
+
+                  {/* Pending */}
+                  {idx === 0 && (
+                    <td
+                      rowSpan={item.buckets.length}
+                      className="px-2 py-3 align-middle"
+                    >
+                      <div
+                        className="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-medium"
+                        style={{ background: "hsl(var(--destructive) / 0.1)", color: "hsl(var(--destructive))" }}
+                      >
+                        {item.pending}
+                      </div>
+                    </td>
+                  )}
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       </div>

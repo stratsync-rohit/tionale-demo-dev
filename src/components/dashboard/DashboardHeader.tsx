@@ -19,16 +19,7 @@ export function DashboardHeader() {
     <header className="flex items-center justify-between py-4 bg-background border-b border-border">
       <div>
         <h1 className="text-xl font-semibold text-foreground">Inventory Report</h1>
-        <div className="flex items-center gap-4 mt-1 text-sm text-muted-foreground">
-          <span className="flex items-center gap-1.5">
-            <CalendarDays className="w-3.5 h-3.5" />
-            17 Feb 2026
-          </span>
-          <span className="flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5" />
-            Dubai Office
-          </span>
-        </div>
+        
       </div>
 
       <div className="flex items-center gap-3">

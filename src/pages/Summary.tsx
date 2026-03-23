@@ -4,7 +4,7 @@ import TableCard from "../components/TableCard";
 import Badge from "../components/Badge";
 import SectionHeader from "../components/SectionHeader";
 import { expiringOrders, consignments } from "../data/dummyData";
-import { AppSidebar } from "../components/dashboard/AppSidebar";
+import { Sidebar } from "../components/dashboard/Sidebar";
 import { useState } from "react";
 
 const SIDEBAR_WIDTH = 240;
@@ -15,7 +15,7 @@ const Summary = () => {
   return (
     <div className="client-theme min-h-full bg-background flex flex-col md:flex-row mt-8">
       <div className="fixed md:static left-0 top-0 h-full z-40 w-full md:w-auto">
-        <AppSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed((c) => !c)} />
+        <Sidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed((c) => !c)} />
       </div>
       <main
         className="flex-1 p-2 md:p-6 transition-all duration-300 mt-16 md:mt-0 overflow-x-auto"
