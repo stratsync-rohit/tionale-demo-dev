@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { MoreHorizontal, ChevronDown, ChevronRight } from "lucide-react";
+import { MoreHorizontal, ChevronDown, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchInventory } from "../../slices/inventorySlice";
@@ -20,7 +20,6 @@ function KeyBadge({ level }: { level: string }) {
   );
 }
 
-/* ---------------- ACTION MENU ---------------- */
 function ActionMenu({ onClose }: { onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -248,12 +247,19 @@ export function InventoryTable() {
   const [expandedRow, setExpandedRow] = useState<string | null>(null);
 
   const dispatch = useDispatch();
-  const { loading, error, meta, items } = useSelector(
+  const { loading, error, meta, items, page, limit } = useSelector(
     (state: RootState) => state.inventory
   );
 
+  // Pagination handlers
+  const handlePageChange = (newPage: number) => {
+    if (newPage < 1) return;
+    dispatch(fetchInventory({ page: newPage, limit }) as any);
+  };
+
   useEffect(() => {
-    dispatch(fetchInventory() as any);
+    dispatch(fetchInventory({ page: 1, limit }) as any);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dispatch]);
 
   return (
@@ -286,17 +292,16 @@ export function InventoryTable() {
             <thead>
               <tr className="text-xs bg-muted/50 border-b">
                 <th className="w-8"></th>
-                {["SKU","Description","Key","SiH","COW","PSO","Net","Age",""].map((h) => (
+                {["SKU","Description","Key","SiH","COW","PSO","Net","Age",""]
+                .map((h) => (
                   <th key={h} className="text-left py-3 px-4">{h}</th>
                 ))}
               </tr>
             </thead>
-
             <tbody>
               <AnimatePresence>
                 {(items || []).map((row: any) => (
                   <React.Fragment key={row.sku}>
-
                     {/* ROW */}
                     <tr
                       className="border-b hover:bg-muted/30 cursor-pointer"
@@ -313,7 +318,6 @@ export function InventoryTable() {
                           <ChevronRight size={16} />
                         )}
                       </td>
-
                       <td className="px-4 py-3 font-mono text-xs">{row.sku}</td>
                       <td className="px-4">{row.description}</td>
                       <td className="px-4"><KeyBadge level={row.keyness} /></td>
@@ -322,7 +326,6 @@ export function InventoryTable() {
                       <td className="px-4">{row.pso_quanity}</td>
                       <td className="px-4 font-semibold">{row.net_inventory_quantity}</td>
                       <td className="px-4">{row.mean_age_in_days}</td>
-
                       {/* ACTION */}
                       <td className="px-4">
                         <div className="relative">
@@ -336,21 +339,18 @@ export function InventoryTable() {
                           >
                             <MoreHorizontal size={16} />
                           </button>
-
                           {actionMenu === row.sku && (
                             <ActionMenu onClose={() => setActionMenu(null)} />
                           )}
                         </div>
                       </td>
                     </tr>
-
                     {/* EXPANDED */}
                     <AnimatePresence>
                       {expandedRow === row.sku && (
                         <ExpandedRow row={row} />
                       )}
                     </AnimatePresence>
-
                   </React.Fragment>
                 ))}
               </AnimatePresence>
@@ -358,6 +358,27 @@ export function InventoryTable() {
           </table>
         )}
       </div>
+
+      {/* PAGINATION CONTROLS CENTERED BELOW TABLE */}
+      <div className="flex justify-center items-center gap-2 px-4 py-2 border-t border-border bg-muted/30">
+        <button
+          className="px-3 py-1 rounded border text-xs disabled:opacity-50"
+          onClick={() => handlePageChange(page - 1)}
+          disabled={page === 1 || loading}
+        >
+          <ChevronsLeft />
+        </button>
+        <span className="text-xs">Page {page}</span>
+        <button
+          className="px-3 py-1 rounded border text-xs disabled:opacity-50"
+          onClick={() => handlePageChange(page + 1)}
+          disabled={loading || (items && items.length < limit)}
+        >
+          <ChevronsRight />
+        </button>
+      </div>
+
+    
     </div>
   );
 }
