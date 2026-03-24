@@ -1,12 +1,11 @@
-// ✅ Added filters for SKU, Key, Age, SiH WITHOUT removing anything
 
 import React, { useState, useEffect, useRef } from "react";
-import { MoreHorizontal, ChevronDown, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchInventory } from "../../slices/inventorySlice";
 import type { RootState } from "../../store";
-import { FiltersRow } from "@/components/dashboard/FiltersRow";
+import { Filter,MoreHorizontal, ChevronDown, ChevronRight, ChevronsLeft, ChevronsRight } from "../../lib/icons";
+
 
 // 🔥 NEW: Filter State Types
 interface Filters {
@@ -21,7 +20,7 @@ export function InventoryTable() {
   const [actionMenu, setActionMenu] = useState<string | null>(null);
   const [expandedRow, setExpandedRow] = useState<string | null>(null);
 
-  // 🔥 NEW FILTER STATE
+
   const [filters, setFilters] = useState<Filters>({
     sku: "",
     description: "",
@@ -44,7 +43,7 @@ export function InventoryTable() {
     dispatch(fetchInventory({ page: 1, limit }) as any);
   }, [dispatch]);
 
-  // 🔥 FILTER LOGIC
+
   const filteredItems = (items || []).filter((row: any) => {
     return (
       (filters.sku === "" || row.sku.toLowerCase().includes(filters.sku.toLowerCase())) &&
@@ -71,7 +70,7 @@ export function InventoryTable() {
 
     {/* Filters (LEFT) */}
     <div className="flex flex-wrap items-center gap-2">
-
+       <Filter />
       <input
         placeholder="Filter SKU"
         className="border border-gray-200 px-2 py-1.5 text-xs rounded-md focus:outline-none focus:ring-1 focus:ring-primary"

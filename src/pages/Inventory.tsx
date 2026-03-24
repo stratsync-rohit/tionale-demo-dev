@@ -6,8 +6,8 @@ import { AlertSection } from "@/components/dashboard/AlertSection";
 import ToCoverSection from "@/components/dashboard/ToCoverSection";
 import { InventoryTable } from "@/components/dashboard/InventoryTable";
 
-const SIDEBAR_WIDTH = 240; // 60 (tailwind) * 4 = 240px
-const SIDEBAR_COLLAPSED_WIDTH = 64; // 16 (tailwind) * 4 = 64px
+const SIDEBAR_WIDTH = 240;
+const SIDEBAR_COLLAPSED_WIDTH = 64; 
 
 const Inventory = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
