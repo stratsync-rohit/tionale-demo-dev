@@ -4,7 +4,6 @@ import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
 import { KPICards } from "@/components/dashboard/KPICards";
 import { AlertSection } from "@/components/dashboard/AlertSection";
 import ToCoverSection from "@/components/dashboard/ToCoverSection";
-import { FiltersRow } from "@/components/dashboard/FiltersRow";
 import { InventoryTable } from "@/components/dashboard/InventoryTable";
 
 const SIDEBAR_WIDTH = 240; // 60 (tailwind) * 4 = 240px
@@ -25,7 +24,7 @@ const Inventory = () => {
         <KPICards />
         <AlertSection />
         <ToCoverSection />
-        <FiltersRow />
+        {/* <FiltersRow /> */}
         <InventoryTable />
       </main>
     </div>
