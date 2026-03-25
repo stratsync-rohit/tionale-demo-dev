@@ -1,10 +1,7 @@
 import React from "react";
 
-interface SectionCardProps {
-  title?: string;
-  headers: string[];
-  rows: (string | number)[][];
-}
+
+import type { SectionCardProps } from "../types/section-card";
 
 const SectionCard: React.FC<SectionCardProps> = ({ title, headers, rows }) => {
   return (

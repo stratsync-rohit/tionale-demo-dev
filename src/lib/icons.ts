@@ -17,6 +17,15 @@ import {
   ChevronRight,
 } from "lucide-react";
 
+export {
+  MoreHorizontal,
+  ChevronDown,
+  ChevronsLeft,
+  ChevronsRight,
+  Filter,
+  ChevronRight,
+};
+
 export const Icons = {
   MoreHorizontal,
   ChevronDown,

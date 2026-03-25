@@ -21,7 +21,7 @@ const Command = React.forwardRef<
 ));
 Command.displayName = CommandPrimitive.displayName;
 
-interface CommandDialogProps extends DialogProps {}
+import type { CommandDialogProps } from "../../types/command-dialog";
 
 const CommandDialog = ({ children, ...props }: CommandDialogProps) => {
   return (

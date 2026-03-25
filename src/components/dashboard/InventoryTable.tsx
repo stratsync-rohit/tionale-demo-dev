@@ -4,17 +4,11 @@ import { AnimatePresence } from "framer-motion";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchInventory } from "../../slices/inventorySlice";
 import type { RootState } from "../../store";
-import { Filter,MoreHorizontal, ChevronDown, ChevronRight, ChevronsLeft, ChevronsRight } from "../../lib/icons";
+import { Filter, MoreHorizontal, ChevronRight, ChevronsLeft, ChevronsRight, Icons } from "../../lib/icons";
 
 
-// 🔥 NEW: Filter State Types
-interface Filters {
-  sku: string;
-  description: string;
-  key: string;
-  age: string;
-  sih: string;
-}
+
+import type { Filters } from "../../types/filters";
 
 export function InventoryTable() {
   const [actionMenu, setActionMenu] = useState<string | null>(null);
@@ -168,7 +162,7 @@ export function InventoryTable() {
                     >
                       <td className="pl-4">
                         {expandedRow === row.sku ? (
-                          <ChevronDown size={16} />
+                          <Icons.ChevronDown size={16} />
                         ) : (
                           <ChevronRight size={16} />
                         )}

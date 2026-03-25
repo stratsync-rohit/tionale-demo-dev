@@ -1,10 +1,7 @@
 import React, { createContext, useContext, useState, ReactNode } from "react";
 
-interface SidebarContextType {
-  collapsed: boolean;
-  toggle: () => void;
-  setCollapsed: (value: boolean) => void;
-}
+
+import type { SidebarContextType } from "../../types/sidebar-context";
 
 const SidebarContext = createContext<SidebarContextType | undefined>(undefined);
 

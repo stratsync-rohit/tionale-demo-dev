@@ -46,9 +46,8 @@ type Action =
       toastId?: ToasterToast["id"];
     };
 
-interface State {
-  toasts: ToasterToast[];
-}
+
+import type { State } from "../types/toast";
 
 const toastTimeouts = new Map<string, ReturnType<typeof setTimeout>>();
 
