@@ -1,13 +1,21 @@
-
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Package, BoxSelect, Truck, ShoppingCart, ClipboardList, BarChart3 } from "lucide-react";
+import {
+  Package,
+  BoxSelect,
+  Truck,
+  ShoppingCart,
+  ClipboardList,
+  BarChart3,
+} from "lucide-react";
 import type { RootState, AppDispatch } from "../../store";
 import { fetchKPIs } from "../../slices/kpiSlice";
 
 export function KPICards() {
   const dispatch = useDispatch<AppDispatch>();
-  const { kpis, loading, error } = useSelector((state: RootState) => state.kpi);
+  const { kpis, loading, error } = useSelector(
+    (state: RootState) => state.kpi
+  );
 
   useEffect(() => {
     dispatch(fetchKPIs());
@@ -29,7 +37,7 @@ export function KPICards() {
       color: "text-success",
     },
     {
-      title: "Consignments (COW)",
+      title: "Consignments",
       field: "cow_quantity",
       valueField: "cow_value",
       icon: Truck,
@@ -58,35 +66,74 @@ export function KPICards() {
     },
   ];
 
+  /* ---------- STATES ---------- */
+
   if (loading) {
-    return <div>Loading...</div>;
-  }
-  if (error) {
-    return <div className="text-red-500">Error: {error}</div>;
-  }
-  if (!kpis) {
-    return null;
+    return (
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <div
+            key={i}
+            className="h-20 rounded-lg border animate-pulse bg-muted"
+          />
+        ))}
+      </div>
+    );
   }
 
+  if (error) {
+    return (
+      <div className="text-xs text-destructive">
+        Error: {error}
+      </div>
+    );
+  }
+
+  if (!kpis) return null;
+
+  /* ---------- UI ---------- */
+
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
+
       {cards.map((card) => {
         const value = kpis[card.field] ?? 0;
         const subValue = kpis[card.valueField] ?? 0;
+
         return (
           <div
             key={card.title}
-            className="bg-card rounded-lg border border-border p-4 shadow-sm hover:shadow-md transition-shadow"
+            className="relative rounded-lg border bg-card p-3 shadow-sm hover:shadow-md transition"
           >
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs text-muted-foreground font-medium">{card.title}</span>
-              <card.icon className={`w-4 h-4 ${card.color}`} />
+
+            {/* HEADER */}
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-[10px] sm:text-xs text-muted-foreground font-medium">
+                {card.title}
+              </span>
+
+              <card.icon
+                className={`w-4 h-4 ${card.color} opacity-80`}
+              />
             </div>
-            <div className="text-2xl font-bold text-foreground">{value.toLocaleString()}</div>
-            <div className="text-xs text-muted-foreground mt-1">$ {subValue.toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
+
+            {/* VALUE */}
+            <div className="text-sm sm:text-base font-semibold text-foreground">
+              {Number(value).toLocaleString()}
+            </div>
+
+            {/* SUB VALUE */}
+            <div className="text-[10px] sm:text-xs text-muted-foreground mt-0.5">
+              ${" "}
+              {Number(subValue).toLocaleString(undefined, {
+                maximumFractionDigits: 2,
+              })}
+            </div>
+
           </div>
         );
       })}
+
     </div>
   );
 }

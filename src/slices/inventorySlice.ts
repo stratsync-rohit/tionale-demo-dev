@@ -4,7 +4,7 @@ import api from "../api/api";
 
 export const fetchInventory = createAsyncThunk(
   "inventory/fetchInventory",
-  async ({ page = 1, limit = 15 }: { page?: number; limit?: number } = {}) => {
+  async ({ page = 1, limit = 10 }: { page?: number; limit?: number } = {}) => {
     const response = await api.get(`/inventory/items_list?page=${page}&limit=${limit}`);
     return { ...response.data.data, page, limit };
   }
@@ -16,7 +16,7 @@ const initialState = {
   meta: null as any,
   items: [] as any[],
   page: 1,
-  limit: 15,
+  limit: 10,
 };
 
 const inventorySlice = createSlice({

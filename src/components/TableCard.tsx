@@ -1,11 +1,13 @@
-const TableCard = ({ headers, data, renderRow }) => {
+const TableCard = ({ headers, data, renderRow, headerClassNames = [] }) => {
   return (
     <div className="bg-card rounded-xl border shadow-sm overflow-hidden">
       <table className="w-full text-sm">
         <thead className="bg-muted text-muted-foreground">
           <tr>
             {headers.map((h, i) => (
-              <th key={i} className="text-left p-3">{h}</th>
+              <th key={i} className={`p-3 ${headerClassNames[i] ?? "text-left"}`}>
+                {h}
+              </th>
             ))}
           </tr>
         </thead>

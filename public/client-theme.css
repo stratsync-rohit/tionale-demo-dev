@@ -1,25 +1,25 @@
 @layer base {
   .client-theme {
-    --background: 48 100% 97%;
-    --foreground: 45 80% 20%;
+    /* --background: 0 100% 97%;
+    --foreground: 0 60% 20%;
 
-    --card: 48 100% 99%;
-    --card-foreground: 45 80% 20%;
+    --card: 0 100% 99%;
+    --card-foreground: 0 60% 20%;
 
-    --popover: 48 100% 99%;
-    --popover-foreground: 45 80% 20%;
+    --popover: 0 100% 99%;
+    --popover-foreground: 0 60% 20%;
 
-    --primary: 48 100% 60%;
-    --primary-foreground: 45 90% 10%;
+    --primary: 0 85% 60%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 48 90% 92%;
-    --secondary-foreground: 45 80% 20%;
+    --secondary: 0 70% 92%;
+    --secondary-foreground: 0 60% 20%;
 
-    --muted: 48 80% 96%;
-    --muted-foreground: 45 30% 40%;
+    --muted: 0 60% 96%;
+    --muted-foreground: 0 30% 40%;
 
-    --accent: 48 80% 94%;
-    --accent-foreground: 45 80% 20%;
+    --accent: 0 60% 94%;
+    --accent-foreground: 0 60% 20%;
 
     --destructive: 0 75% 60%;
     --destructive-foreground: 0 0% 100%;
@@ -27,12 +27,12 @@
     --success: 140 60% 40%;
     --success-foreground: 0 0% 100%;
 
-    --warning: 48 100% 85%;
-    --warning-foreground: 45 90% 20%;
+    --warning: 20 100% 85%;
+    --warning-foreground: 20 80% 25%;
 
-    --border: 48 30% 88%;
-    --input: 48 30% 88%;
+    --border: 0 30% 88%;
+    --input: 0 30% 88%;
 
-    --sidebar-highlight: 48 100% 95%;
+    --sidebar-highlight: 0 100% 95%; */
   }
 }

@@ -1,7 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import kpiReducer from "./slices/kpiSlice";
 import inventoryReducer from "./slices/inventorySlice";
-import { alertReducer } from "./components/dashboard/AlertSection";
+import { alertReducer } from "./components/inventory/AlertSection";
 
 const store = configureStore({
   reducer: {

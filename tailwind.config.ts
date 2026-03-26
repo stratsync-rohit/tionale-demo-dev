@@ -86,10 +86,32 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        "expand-down": {
+          from: { 
+            opacity: "0",
+            maxHeight: "0",
+          },
+          to: { 
+            opacity: "1",
+            maxHeight: "2000px",
+          },
+        },
+        "collapse-up": {
+          from: { 
+            opacity: "1",
+            maxHeight: "2000px",
+          },
+          to: { 
+            opacity: "0",
+            maxHeight: "0",
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "expand-down": "expand-down 0.3s ease-out",
+        "collapse-up": "collapse-up 0.3s ease-in",
       },
     },
   },
