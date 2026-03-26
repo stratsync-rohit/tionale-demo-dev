@@ -50,20 +50,20 @@ function ExpandableTable<T>({
   }, []);
 
   return (
-    <div className="w-full overflow-x-auto rounded-lg border bg-white">
+    <div className="expandable-table-shell">
 
       {/* 🔥 TABLE FIX */}
-      <table className="w-full table-fixed border-collapse">
+      <table className="expandable-table">
 
         {/* HEADER */}
-        <thead className="bg-gray-50 text-gray-500 text-xs">
+        <thead className="expandable-table-head">
           <tr>
-            <th className="w-10 px-2 py-2"></th>
+            <th className="expandable-table-toggle-head"></th>
 
             {columns.map((col) => (
               <th
                 key={col.key}
-                className={`px-2 py-2 text-left font-medium ${
+                className={`expandable-table-head-cell ${
                   col.className || ""
                 }`}
               >
@@ -86,9 +86,9 @@ function ExpandableTable<T>({
                 {/* MAIN ROW */}
                 <tr
                   onClick={() => toggleRow(id)}
-                  className="border-t hover:bg-gray-50 cursor-pointer transition"
+                  className="expandable-table-row"
                 >
-                  <td className="px-2 py-2 align-middle">
+                  <td className="expandable-table-toggle-cell">
                     <ChevronDown
                       size={14}
                       className={`transition-transform duration-300 ${
@@ -100,7 +100,7 @@ function ExpandableTable<T>({
                   {columns.map((col) => (
                     <td
                       key={col.key}
-                      className={`px-2 py-2 text-xs align-middle ${
+                      className={`expandable-table-cell ${
                         col.className || ""
                       }`}
                     >
@@ -118,7 +118,7 @@ function ExpandableTable<T>({
                       
                       {/* 🔥 IMPORTANT FIX */}
                       <div
-                        className={`w-full px-3 py-3 bg-gray-50 border-t ${
+                        className={`expandable-table-expanded-wrap ${
                           isClosing
                             ? "animate-collapse-up"
                             : "animate-expand-down"

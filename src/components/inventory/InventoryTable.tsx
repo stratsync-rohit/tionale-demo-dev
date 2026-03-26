@@ -101,9 +101,9 @@ export function InventoryTable() {
     meta?.skus_gt_90_days ?? toNumber(items?.[0]?.skus_gt_90_days);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div className="inventory-table-shell">
       {/* HEADER */}
-      <div className="border-b border-slate-200 bg-slate-50/70 px-3 py-3 sm:px-4">
+      <div className="inventory-table-header">
         <div className="flex flex-wrap items-center justify-between gap-2">
           {/* FILTERS */}
           <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
@@ -114,14 +114,14 @@ export function InventoryTable() {
 
             <input
               placeholder="SKU"
-              className="h-7 w-20 rounded-md border border-slate-200 bg-white px-2 text-[11px] outline-none "
+              className="inventory-table-filter w-20"
               value={filters.sku}
               onChange={(e) => setFilters({ ...filters, sku: e.target.value })}
             />
 
             <input
               placeholder="Desc"
-              className="h-7 w-28 rounded-md border border-slate-200 bg-white px-2 text-[11px] outline-none sm:w-32"
+              className="inventory-table-filter w-28 sm:w-32"
               value={filters.description}
               onChange={(e) =>
                 setFilters({ ...filters, description: e.target.value })
@@ -129,7 +129,7 @@ export function InventoryTable() {
             />
 
             <select
-              className="h-7 rounded-md border border-slate-200 bg-white px-2 text-[11px] outline-none "
+              className="inventory-table-filter"
               value={filters.key}
               onChange={(e) => setFilters({ ...filters, key: e.target.value })}
             >
@@ -142,7 +142,7 @@ export function InventoryTable() {
             <input
               type="number"
               placeholder="Age"
-              className="h-7 w-14 rounded-md border border-slate-200 bg-white px-2 text-[11px] outline-none "
+              className="inventory-table-filter w-14"
               value={filters.age}
               onChange={(e) => setFilters({ ...filters, age: e.target.value })}
             />
@@ -150,7 +150,7 @@ export function InventoryTable() {
             <input
               type="number"
               placeholder="SiH"
-              className="h-7 w-14 rounded-md border border-slate-200 bg-white px-2 text-[11px] outline-none"
+              className="inventory-table-filter w-14"
               value={filters.sih}
               onChange={(e) => setFilters({ ...filters, sih: e.target.value })}
             />
@@ -158,13 +158,13 @@ export function InventoryTable() {
 
           <div className="flex items-center gap-2 text-xs font-medium">
             {/* Critical */}
-            <span className="flex items-center gap-1 px-3 py-1 rounded-full border border-red-200 bg-red-50 text-red-600">
+            <span className="inventory-table-badge-critical">
               <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
               Critical: {meta?.skus_gt_60_days ?? 0} SKUs &gt;60d
             </span>
 
             {/* Warning */}
-            <span className="flex items-center gap-1 px-3 py-1 rounded-full border border-yellow-200 bg-yellow-50 text-yellow-600">
+            <span className="inventory-table-badge-warning">
               <span className="w-1.5 h-1.5 rounded-full bg-yellow-500" />
               Warning: {meta?.skus_gt_90_days ?? 0} SKUs 31–60d
             </span>
@@ -182,7 +182,7 @@ export function InventoryTable() {
           <div className="p-3 text-[11px] text-red-500">{error}</div>
         ) : (
           <table className="w-full text-[11px] sm:text-xs">
-            <thead className="bg-slate-100 text-[11px] uppercase tracking-wide text-slate-600">
+            <thead className="inventory-table-head">
               <tr>
                 <th className="w-8"></th>
                 <th className="px-2.5 py-1.5 text-left">SKU</th>
@@ -228,7 +228,7 @@ export function InventoryTable() {
                     <React.Fragment key={row.sku}>
                       {/* MAIN ROW */}
                       <tr
-                        className="cursor-pointer border-t border-slate-100 transition hover:bg-slate-50"
+                        className="inventory-table-row"
                         onClick={() => setExpandedRow(isOpen ? null : sku)}
                       >
                         <td className="px-2 text-slate-500">
@@ -239,11 +239,11 @@ export function InventoryTable() {
                           )}
                         </td>
 
-                        <td className="px-2.5 py-1.5 font-mono text-[10px] text-slate-700 sm:text-[11px]">
+                        <td className="inventory-table-cell-sku">
                           {sku}
                         </td>
 
-                        <td className="max-w-[160px] truncate px-2.5 py-1.5 text-slate-600">
+                        <td className="inventory-table-cell-description">
                           {description}
                         </td>
 
@@ -255,39 +255,39 @@ export function InventoryTable() {
                           </span>
                         </td>
 
-                        <td className="px-2.5 py-1.5 text-right text-slate-700">
+                        <td className="inventory-table-cell-value">
                           {sihQuantity}
                         </td>
-                        <td className="px-2.5 py-1.5 text-right text-slate-700">
+                        <td className="inventory-table-cell-value">
                           {toDisplayValue(row?.cow_quantity)}
                         </td>
-                        <td className="px-2.5 py-1.5 text-right text-slate-700">
+                        <td className="inventory-table-cell-value">
                           {toDisplayValue(row?.ppo_quanity)}
                         </td>
-                        <td className="px-2.5 py-1.5 text-right text-slate-700">
+                        <td className="inventory-table-cell-value">
                           {toDisplayValue(row?.pso_quanity)}
                         </td>
 
-                        <td className="px-2.5 py-1.5 text-right font-semibold text-blue-600">
+                        <td className="inventory-table-cell-net">
                           {toDisplayValue(row?.net_inventory_quantity)}
                         </td>
 
-                        <td className="px-2.5 py-1.5 text-right text-slate-700">
+                        <td className="inventory-table-cell-value">
                           {meanAgeInDays}
                         </td>
 
-                        <td className="px-2.5 py-1.5 text-right text-slate-700">
+                        <td className="inventory-table-cell-value">
                           {skusGt60Days}
                         </td>
 
-                        <td className="px-2.5 py-1.5 text-right text-slate-700">
+                        <td className="inventory-table-cell-value">
                           {skusGt90Days}
                         </td>
 
-                        <td className="relative px-2.5 py-1.5 text-slate-500">
+                        <td className="inventory-table-action-cell">
                           <button
                             type="button"
-                            className="rounded-md p-1 transition hover:bg-slate-100"
+                            className="inventory-table-action-trigger"
                             onClick={(e) => {
                               e.stopPropagation();
                               setActionMenu(
@@ -301,19 +301,19 @@ export function InventoryTable() {
 
                           {actionMenu === row.sku && (
                             <div
-                              className="absolute right-2 top-8 z-30 w-48 rounded-md border border-slate-200 bg-white p-1.5 shadow-lg"
+                              className="inventory-table-menu"
                               onClick={(e) => e.stopPropagation()}
                             >
                               {actionItems.map((item) => (
                                 <button
                                   key={item.label}
                                   type="button"
-                                  className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-[11px] text-slate-700 transition hover:bg-slate-100"
+                                  className="inventory-table-action-item"
                                   onClick={() => setActionMenu(null)}
                                 >
                                   <item.Icon
                                     size={13}
-                                    className="text-slate-500"
+                                    className="inventory-table-action-icon"
                                   />
                                   <span>{item.label}</span>
                                 </button>
@@ -334,20 +334,20 @@ export function InventoryTable() {
                             transition={{ duration: 0.35, ease: "easeOut" }}
                           >
                             <td colSpan={13} className="p-0">
-                              <motion.div 
-                                className="bg-[#f8fafc] border-t border-slate-200 px-3 py-3 space-y-3 overflow-hidden"
+                              <motion.div
+                                className="inventory-expansion-wrap"
                                 initial={{ opacity: 0, y: -20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.35, delay: 0.05, ease: "easeOut" }}
                               >
                             
-                              <div className="rounded-xl border border-slate-200 bg-white p-3">
-                                <h3 className="mb-3 flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-500">
+                              <div className="inventory-expansion-card">
+                                <h3 className="inventory-expansion-title">
                                   <BarChart3 size={14} />
                                   STOCK BREAKDOWN
                                 </h3>
 
-                                <div className="grid grid-cols-6 text-center">
+                                <div className="inventory-expansion-data-grid">
                                   {[
                                     { label: "WH UNITS", value: 640 },
                                     {
@@ -369,10 +369,10 @@ export function InventoryTable() {
                                     },
                                   ].map((item, i) => (
                                     <div key={i}>
-                                      <p className="text-[10px] text-slate-400">
+                                      <p className="inventory-expansion-kpi-label">
                                         {item.label}
                                       </p>
-                                      <p className="text-sm font-semibold text-slate-800 mt-1">
+                                      <p className="inventory-expansion-kpi-value">
                                         {item.value}
                                       </p>
                                     </div>
@@ -380,7 +380,7 @@ export function InventoryTable() {
                                 </div>
 
                                 {/* bottom meta */}
-                                <div className="flex items-center gap-6 mt-4 text-xs text-slate-500">
+                                <div className="inventory-expansion-meta">
                                   <span className="inline-flex items-center gap-1">
                                     <BarChart3 size={12} />
                                     Sourceability{" "}
@@ -395,15 +395,15 @@ export function InventoryTable() {
                               </div>
 
                            
-                              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                              <div className="inventory-expansion-split">
                                 {/* COST */}
-                                <div className="rounded-xl border border-slate-200 bg-white p-3">
-                                  <h3 className="mb-3 flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-500">
+                                <div className="inventory-expansion-card">
+                                  <h3 className="inventory-expansion-title">
                                     <DollarSign size={14} />$ COST DISTRIBUTION
                                   </h3>
 
-                                  <div className="space-y-2 text-sm">
-                                    <div className="flex justify-between">
+                                  <div className="inventory-expansion-simple-list">
+                                    <div className="inventory-expansion-list-row">
                                       <span className="text-slate-500">
                                         300 units
                                       </span>
@@ -411,7 +411,7 @@ export function InventoryTable() {
                                         $116.00
                                       </span>
                                     </div>
-                                    <div className="flex justify-between">
+                                    <div className="inventory-expansion-list-row">
                                       <span className="text-slate-500">
                                         200 units
                                       </span>
@@ -419,7 +419,7 @@ export function InventoryTable() {
                                         $120.00
                                       </span>
                                     </div>
-                                    <div className="flex justify-between">
+                                    <div className="inventory-expansion-list-row">
                                       <span className="text-slate-500">
                                         140 units
                                       </span>
@@ -431,14 +431,14 @@ export function InventoryTable() {
                                 </div>
 
                                 {/* TO COVER */}
-                                <div className="rounded-xl border border-slate-200 bg-white p-3">
-                                  <h3 className="mb-3 flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-500">
+                                <div className="inventory-expansion-card">
+                                  <h3 className="inventory-expansion-title">
                                     <BarChart3 size={14} />
                                     TO COVER
                                   </h3>
 
-                                  <table className="w-full text-sm">
-                                    <thead className="text-[11px] text-slate-400 uppercase">
+                                  <table className="inventory-expansion-table">
+                                    <thead className="inventory-expansion-table-head">
                                       <tr>
                                         <th className="text-left">WH</th>
                                         <th className="text-left">Bucket</th>
@@ -452,10 +452,10 @@ export function InventoryTable() {
                                     </thead>
 
                                     <tbody>
-                                      <tr className="border-t">
+                                      <tr className="inventory-expansion-table-row">
                                         <td>Jebel Ali</td>
                                         <td>
-                                          <span className="px-2 py-0.5 text-[10px] bg-red-50 text-red-600 rounded-full">
+                                          <span className="inventory-expansion-chip-danger">
                                             0–30 days
                                           </span>
                                         </td>
@@ -478,14 +478,14 @@ export function InventoryTable() {
                               </div>
 
                            
-                              <div className="rounded-xl border border-slate-200 bg-white p-3">
-                                <h3 className="mb-3 flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-500">
+                              <div className="inventory-expansion-card">
+                                <h3 className="inventory-expansion-title">
                                   <Warehouse size={14} />
                                   WAREHOUSE BREAKDOWN
                                 </h3>
 
-                                <table className="w-full text-sm">
-                                  <thead className="text-[11px] text-slate-400 uppercase">
+                                <table className="inventory-expansion-table">
+                                  <thead className="inventory-expansion-table-head">
                                     <tr>
                                       <th className="text-left">Warehouse</th>
                                       <th className="text-right">SiH</th>
@@ -496,7 +496,7 @@ export function InventoryTable() {
                                   </thead>
 
                                   <tbody>
-                                    <tr className="border-t">
+                                    <tr className="inventory-expansion-table-row">
                                       <td>Dubai Main</td>
                                       <td className="text-right">
                                         {sihQuantity}
@@ -516,30 +516,30 @@ export function InventoryTable() {
                               </div>
 
                              
-                              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                              <div className="inventory-expansion-split">
                                 {/* SUPPLIER */}
-                                <div className="rounded-xl border border-slate-200 bg-white p-3">
-                                  <h3 className="mb-3 flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-500">
+                                <div className="inventory-expansion-card">
+                                  <h3 className="inventory-expansion-title">
                                     <Truck size={14} />
                                     SUPPLIER — LVMH DISTRIBUTION
                                   </h3>
 
-                                  <div className="text-sm space-y-2">
-                                    <div className="flex justify-between">
+                                  <div className="inventory-expansion-simple-list">
+                                    <div className="inventory-expansion-list-row">
                                       <span>Reliability</span>
                                       <span className="text-green-600 font-medium">
                                         high
                                       </span>
                                     </div>
-                                    <div className="flex justify-between">
+                                    <div className="inventory-expansion-list-row">
                                       <span>Shipment Time</span>
                                       <span>18d</span>
                                     </div>
-                                    <div className="flex justify-between">
+                                    <div className="inventory-expansion-list-row">
                                       <span>Materialization</span>
                                       <span>94%</span>
                                     </div>
-                                    <div className="flex justify-between">
+                                    <div className="inventory-expansion-list-row">
                                       <span>Last Cost</span>
                                       <span>$142.00</span>
                                     </div>
@@ -547,26 +547,26 @@ export function InventoryTable() {
                                 </div>
 
                                 {/* CUSTOMERS */}
-                                <div className="rounded-xl border border-slate-200 bg-white p-3">
-                                  <h3 className="mb-3 flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-500">
+                                <div className="inventory-expansion-card">
+                                  <h3 className="inventory-expansion-title">
                                     <Users size={14} />
                                     KEY CUSTOMERS — CD-SAU-30
                                   </h3>
 
-                                  <div className="space-y-2 text-sm">
-                                    <div className="flex justify-between">
+                                  <div className="inventory-expansion-simple-list">
+                                    <div className="inventory-expansion-list-row">
                                       <span>Duty Free DXB</span>
                                       <span className="text-green-600">
                                         $280,000
                                       </span>
                                     </div>
-                                    <div className="flex justify-between">
+                                    <div className="inventory-expansion-list-row">
                                       <span>Rivoli Group</span>
                                       <span className="text-green-600">
                                         $174,000
                                       </span>
                                     </div>
-                                    <div className="flex justify-between">
+                                    <div className="inventory-expansion-list-row">
                                       <span>Al Shaya Perfumes</span>
                                       <span className="text-green-600">
                                         $110,000
@@ -607,7 +607,7 @@ export function InventoryTable() {
       </div>
 
       {/* PAGINATION */}
-      <div className="flex items-center justify-between border-t border-slate-200 bg-slate-50/60 px-3 py-2 text-[11px] sm:px-4">
+      <div className="inventory-table-pagination">
         <div className="text-[11px] text-slate-500 sm:text-xs">
           Showing {filteredItems.length} items
         </div>
@@ -618,7 +618,7 @@ export function InventoryTable() {
           <span className="text-slate-600">Page {page}</span>
 
           <button
-            className="rounded-md border border-slate-300 bg-white px-2 py-1 text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inventory-table-icon-btn"
             onClick={() => handlePageChange(1)}
             disabled={page === 1 || loading}
             aria-label="Go to first page"
@@ -628,7 +628,7 @@ export function InventoryTable() {
           </button>
 
           <button
-            className="rounded-md border border-slate-300 bg-white px-2 py-1 text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inventory-table-icon-btn"
             onClick={() => handlePageChange(page - 1)}
             disabled={page === 1 || loading}
             aria-label="Previous page"
@@ -637,7 +637,7 @@ export function InventoryTable() {
           </button>
 
           <button
-            className="rounded-md border border-slate-300 bg-white px-2 py-1 text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inventory-table-icon-btn"
             onClick={() => handlePageChange(page + 1)}
             disabled={loading || (items && items.length < PAGE_SIZE)}
             aria-label="Next page"

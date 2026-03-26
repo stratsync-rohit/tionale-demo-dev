@@ -14,13 +14,56 @@ import {
   CircleX,
 } from "lucide-react";
 
+const expiringPOsNoUpdates = [
+  {
+    sku: "HB-BTL-100",
+    desc: "Boss Bottled EDT 100ml",
+    units: 100,
+    value: "$9.3K",
+    confirmed: "2026-02-01",
+    delivery: "2026-03-02",
+  },
+  {
+    sku: "CD-SAU-30",
+    desc: "Sauvage EDT 30ml",
+    units: 200,
+    value: "$23.7K",
+    confirmed: "2026-02-10",
+    delivery: "2026-03-05",
+  },
+  {
+    sku: "CD-SAU-50",
+    desc: "Sauvage EDT 50ml",
+    units: 150,
+    value: "$21.8K",
+    confirmed: "2026-02-12",
+    delivery: "2026-03-08",
+  },
+  {
+    sku: "BV-AQA-30",
+    desc: "Aqva Pour Homme 30ml",
+    units: 80,
+    value: "$6.4K",
+    confirmed: "2026-02-05",
+    delivery: "2026-03-10",
+  },
+  {
+    sku: "HB-BTL-30",
+    desc: "Boss Bottled EDT 30ml",
+    units: 300,
+    value: "$16.9K",
+    confirmed: "2026-02-14",
+    delivery: "2026-03-18",
+  },
+];
+
 const Summary = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
 
-      <main className="p-4 sm:p-5 max-w-6xl mx-auto space-y-5">
+      <main className="p-4 sm:p-5 max-w-8xl mx-auto space-y-5">
 
-        {/* 🔥 TOP STATS */}
+       
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           <StatCard
             title="SOs 0–30d"
@@ -59,12 +102,15 @@ const Summary = () => {
           />
         </div>
 
-        {/* 🔥 TABLE SECTION */}
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
 
           {/* EXPIRING */}
           <div className="space-y-2 rounded-xl border bg-card p-3">
-            <SectionHeader title="Expiring Orders" icon={<FileWarning size={14} />} />
+            <SectionHeader
+              title="Expiring Sales Orders"
+              count={expiringOrders.length}
+              icon={<FileWarning size={14} />}
+            />
 
             <TableCard
               headers={["Order", "Customer", "SKU", "Qty", "Expiry", "Bucket"]}
@@ -91,7 +137,11 @@ const Summary = () => {
 
           {/* CONSIGNMENTS */}
           <div className="space-y-2 rounded-xl border bg-card p-3">
-            <SectionHeader title="Consignments" icon={<Truck size={14} />} />
+            <SectionHeader
+              title="Consignment on the Way"
+              count={consignments.length}
+              icon={<Truck size={14} />}
+            />
 
             <TableCard
               headers={["SKU", "Desc", "Units", "Value", "ETA", "WH"]}
@@ -108,6 +158,40 @@ const Summary = () => {
                   <td className="px-3 py-2.5 text-xs text-success text-right">{row.eta}</td>
 
                   <td className="px-3 py-2.5 text-xs text-right">{row.warehouse}</td>
+                </>
+              )}
+            />
+          </div>
+           <div className="space-y-2 rounded-xl border bg-card p-3 xl:col-span-2">
+            <SectionHeader
+              title="Expiring POs - No Updates"
+              count={expiringPOsNoUpdates.length}
+              icon={<Truck size={14} />}
+            />
+
+            <TableCard
+              headers={["SKU", "Description", "Units", "Value", "Confirmed", "Delivery"]}
+              headerClassNames={[
+                "text-left",
+                "text-left",
+                "text-right",
+                "text-right",
+                "text-right",
+                "text-right",
+              ]}
+              data={expiringPOsNoUpdates}
+              renderRow={(row) => (
+                <>
+                  <td className="px-3 py-2.5 text-xs">{row.sku}</td>
+                  <td className="px-3 py-2.5 text-xs">{row.desc}</td>
+
+                  <td className="px-3 py-2.5 text-xs text-right">{row.units}</td>
+
+                  <td className="px-3 py-2.5 text-xs text-right">{row.value}</td>
+
+                  <td className="px-3 py-2.5 text-xs text-success text-right">{row.confirmed}</td>
+
+                  <td className="px-3 py-2.5 text-xs text-right">{row.delivery}</td>
                 </>
               )}
             />

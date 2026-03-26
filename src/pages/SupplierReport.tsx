@@ -1,4 +1,5 @@
 import ExpandableTable from "../components/ExpandableTable";
+import { Button } from "../components/ui/button";
 import {
   ShieldCheck,
   Tags,
@@ -6,6 +7,7 @@ import {
   Truck,
   PackageCheck,
   History,
+  Download,
 } from "lucide-react";
 
 /* ---------------- DATA ---------------- */
@@ -60,9 +62,17 @@ const SupplierPage = () => {
     <div className="min-h-screen bg-background text-foreground p-3 sm:p-4 text-sm">
 
       {/* HEADER */}
-      <h1 className="mb-3 text-lg sm:text-xl font-semibold">
-        Supplier Report
-      </h1>
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <h1 className="text-lg sm:text-xl font-semibold flex items-center gap-2">
+          <Truck className="h-5 w-5 text-muted-foreground" />
+          Supplier Report
+        </h1>
+
+        <Button type="button" variant="outline" size="sm" className="text-xs">
+          <Download className="h-3.5 w-3.5" />
+          Export
+        </Button>
+      </div>
 
       {/* TABLE WRAPPER (RESPONSIVE) */}
       <div className="w-full overflow-x-auto rounded-lg border">

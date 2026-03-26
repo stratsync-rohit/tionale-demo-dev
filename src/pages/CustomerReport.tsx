@@ -1,4 +1,5 @@
 import ExpandableTable from "../components/ExpandableTable";
+import { Button } from "../components/ui/button";
 import {
   Tags,
   AlertTriangle,
@@ -6,6 +7,8 @@ import {
   Package,
   Clock3,
   ShoppingCart,
+  Users,
+  Download,
 } from "lucide-react";
 
 /* ---------------- DATA ---------------- */
@@ -44,14 +47,22 @@ const data: Customer[] = [
 
 const CustomerPage = () => {
   return (
-    <div className="min-h-screen p-3 sm:p-4 bg-background text-foreground text-sm">
+    <div className="customer-report-page">
 
       {/* HEADER */}
-      <h1 className="mb-3 text-lg sm:text-xl font-semibold">
-        Customer Report
-      </h1>
+      <div className="customer-report-header">
+        <h1 className="customer-report-title">
+          <Users className="h-5 w-5 text-muted-foreground" />
+          Customer Report
+        </h1>
 
-      <div className="w-full overflow-x-auto rounded-lg border">
+        <Button type="button" variant="outline" size="sm" className="text-xs">
+          <Download className="h-3.5 w-3.5" />
+          Export
+        </Button>
+      </div>
+
+      <div className="customer-report-wrap">
 
         <ExpandableTable
           data={data}
@@ -64,21 +75,21 @@ const CustomerPage = () => {
               key: "key",
               label: "Key",
               render: (i) => (
-                <span className="rounded-full px-1.5 py-0.5 text-[10px] bg-warning/20">
+                <span className="customer-report-key-badge">
                   {i.key}
                 </span>
               ),
             },
 
-            { key: "q3", label: "3M", className: "text-right" },
-            { key: "q6", label: "6M", className: "text-right" },
+            { key: "q3", label: "3M", className: "customer-report-col-right" },
+            { key: "q6", label: "6M", className: "customer-report-col-right" },
 
             {
               key: "csat",
               label: "CSAT",
-              className: "text-right",
+              className: "customer-report-col-right",
               render: (i) => (
-                <span className="font-semibold text-success text-xs">
+                <span className="customer-report-metric-positive">
                   {i.csat}
                 </span>
               ),
@@ -87,50 +98,50 @@ const CustomerPage = () => {
             {
               key: "ship",
               label: "Ship",
-              className: "text-right",
+              className: "customer-report-col-right",
               render: (i) => (
-                <span className="font-semibold text-warning text-xs">
+                <span className="customer-report-metric-warning">
                   {i.ship}
                 </span>
               ),
             },
 
-            { key: "ytd", label: "YTD", className: "text-right" },
-            { key: "pending", label: "Pending", className: "text-right" },
+            { key: "ytd", label: "YTD", className: "customer-report-col-right" },
+            { key: "pending", label: "Pending", className: "customer-report-col-right" },
 
             {
               key: "price",
               label: "Δ",
-              className: "text-right",
+              className: "customer-report-col-right",
               render: (i) => (
-                <span className="text-success text-xs">
+                <span className="customer-report-delta">
                   {i.price}
                 </span>
               ),
             },
 
-            { key: "blocker", label: "Block", className: "text-right" },
+            { key: "blocker", label: "Block", className: "customer-report-col-right" },
           ]}
 
           /* 🔥 EXPANDED */
           renderExpanded={(item) => (
-            <div className="space-y-4">
+            <div className="customer-report-expand-wrap">
 
               {/* KEY BRANDS */}
               <div>
-                <h3 className="mb-1 flex items-center gap-1.5 text-xs font-semibold">
+                <h3 className="customer-report-section-title">
                   <Tags className="h-3.5 w-3.5" />
                   KEY BRANDS
                 </h3>
 
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="customer-report-brand-grid">
 
                   {["Hugo Boss", "Christian Dior", "Bulgari"].map((b) => (
-                    <div key={b} className="rounded-lg border p-3 text-xs">
-                      <h4 className="font-semibold">{b}</h4>
+                    <div key={b} className="customer-report-brand-card">
+                      <h4 className="customer-report-brand-title">{b}</h4>
                       <p>3M: 900</p>
                       <p>6M: 2,100</p>
-                      <p className="text-warning">Pending $24k</p>
+                      <p className="customer-report-brand-warning">Pending $24k</p>
                     </div>
                   ))}
 
@@ -139,32 +150,32 @@ const CustomerPage = () => {
 
               {/* EXPIRING */}
               <div>
-                <h3 className="mb-1 flex items-center gap-1.5 text-xs font-semibold">
+                <h3 className="customer-report-section-title">
                   <AlertTriangle className="h-3.5 w-3.5" />
                   EXPIRING SO
                 </h3>
 
-                <div className="overflow-x-auto rounded-lg border">
-                  <table className="w-full text-xs min-w-[600px]">
-                    <thead className="bg-muted text-muted-foreground">
+                <div className="customer-report-expiring-wrap">
+                  <table className="customer-report-expiring-table">
+                    <thead className="customer-report-table-head">
                       <tr>
-                        <th className="px-2 py-2 text-left font-medium">Order</th>
-                        <th className="px-2 py-2 text-left font-medium">SKU</th>
-                        <th className="px-2 py-2 text-left font-medium">Desc</th>
-                        <th className="px-2 py-2 text-right font-medium">Qty</th>
-                        <th className="px-2 py-2 text-right font-medium">Expiry</th>
-                        <th className="px-2 py-2 text-right font-medium">Bucket</th>
+                        <th className="customer-report-th">Order</th>
+                        <th className="customer-report-th">SKU</th>
+                        <th className="customer-report-th">Desc</th>
+                        <th className="customer-report-th-right">Qty</th>
+                        <th className="customer-report-th-right">Expiry</th>
+                        <th className="customer-report-th-right">Bucket</th>
                       </tr>
                     </thead>
 
                     <tbody>
-                      <tr className="border-t">
-                        <td className="px-2 py-2 text-left">ORD-5515</td>
-                        <td className="px-2 py-2 text-left">BV-AQA-30</td>
-                        <td className="px-2 py-2 text-left">Aqva</td>
-                        <td className="px-2 py-2 text-right">180</td>
-                        <td className="px-2 py-2 text-right">2026-02-28</td>
-                        <td className="px-2 py-2 text-right text-destructive">0-30d</td>
+                      <tr className="customer-report-table-row">
+                        <td className="customer-report-td-left">ORD-5515</td>
+                        <td className="customer-report-td-left">BV-AQA-30</td>
+                        <td className="customer-report-td-left">Aqva</td>
+                        <td className="customer-report-td-right">180</td>
+                        <td className="customer-report-td-right">2026-02-28</td>
+                        <td className="customer-report-td-right-danger">0-30d</td>
                       </tr>
                     </tbody>
                   </table>
@@ -172,8 +183,8 @@ const CustomerPage = () => {
               </div>
 
               {/* VELOCITY */}
-              <div className="rounded-lg border p-3 text-xs">
-                <h3 className="mb-1 flex items-center gap-1.5 font-semibold">
+              <div className="customer-report-velocity-card">
+                <h3 className="customer-report-expand-card-title">
                   <TrendingUp className="h-3.5 w-3.5" />
                   VELOCITY
                 </h3>
@@ -182,27 +193,27 @@ const CustomerPage = () => {
 
               {/* KEY SKUS */}
               <div>
-                <h3 className="mb-1 flex items-center gap-1.5 text-xs font-semibold">
+                <h3 className="customer-report-section-title">
                   <Package className="h-3.5 w-3.5" />
                   KEY SKUS
                 </h3>
 
-                <div className="overflow-x-auto rounded-lg border">
-                  <table className="w-full text-xs min-w-[500px]">
+                <div className="customer-report-keysku-wrap">
+                  <table className="customer-report-keysku-table">
                     <tbody>
-                      <tr className="border-t">
-                        <td className="p-2">HB-BTL-30</td>
-                        <td>Boss 30ml</td>
-                        <td>500</td>
-                        <td>1,100</td>
-                        <td>$12k</td>
+                      <tr className="customer-report-table-row">
+                        <td className="customer-report-keysku-cell">HB-BTL-30</td>
+                        <td className="customer-report-keysku-value-cell">Boss 30ml</td>
+                        <td className="customer-report-keysku-value-cell">500</td>
+                        <td className="customer-report-keysku-value-cell">1,100</td>
+                        <td className="customer-report-keysku-value-cell">$12k</td>
                       </tr>
-                      <tr className="border-t">
-                        <td className="p-2">BV-AQA-50</td>
-                        <td>Aqva 50ml</td>
-                        <td>300</td>
-                        <td>700</td>
-                        <td>$6k</td>
+                      <tr className="customer-report-table-row">
+                        <td className="customer-report-keysku-cell">BV-AQA-50</td>
+                        <td className="customer-report-keysku-value-cell">Aqva 50ml</td>
+                        <td className="customer-report-keysku-value-cell">300</td>
+                        <td className="customer-report-keysku-value-cell">700</td>
+                        <td className="customer-report-keysku-value-cell">$6k</td>
                       </tr>
                     </tbody>
                   </table>
@@ -210,18 +221,18 @@ const CustomerPage = () => {
               </div>
 
               {/* SIMPLE CARDS */}
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="customer-report-split-cards">
 
-                <div className="rounded-lg border p-3 text-xs">
-                  <h3 className="mb-1 flex items-center gap-1.5 font-semibold">
+                <div className="customer-report-simple-card">
+                  <h3 className="customer-report-expand-card-title">
                     <Clock3 className="h-3.5 w-3.5" />
                     PENDING
                   </h3>
                   ORD-5515 → COVERED
                 </div>
 
-                <div className="rounded-lg border p-3 text-xs">
-                  <h3 className="mb-1 flex items-center gap-1.5 font-semibold">
+                <div className="customer-report-simple-card">
+                  <h3 className="customer-report-expand-card-title">
                     <ShoppingCart className="h-3.5 w-3.5" />
                     TO BUY
                   </h3>

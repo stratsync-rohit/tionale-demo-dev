@@ -1,4 +1,4 @@
-import { Download, ChevronDown } from "lucide-react";
+import { Download, ChevronDown, Package } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 
 export function DashboardHeader() {
@@ -23,7 +23,8 @@ export function DashboardHeader() {
       
       {/* LEFT */}
       <div>
-        <h1 className="text-lg font-semibold text-foreground">
+        <h1 className="text-lg font-semibold text-foreground flex items-center gap-1">
+          <Package className="w-5 h-5 text-muted-foreground" />
           Inventory Report
         </h1>
       </div>
@@ -63,8 +64,8 @@ export function DashboardHeader() {
 
         {/* Export */}
         <button
-          className="flex items-center gap-2 px-3 py-1.5 border border-border rounded-md 
-                     text-sm font-medium text-foreground hover:bg-muted transition"
+          className="flex items-center gap-2 h-9 px-3 rounded-md border border-input bg-background 
+                     text-xs font-medium text-foreground hover:bg-accent hover:text-accent-foreground transition"
         >
           <Download className="w-4 h-4" />
           Export

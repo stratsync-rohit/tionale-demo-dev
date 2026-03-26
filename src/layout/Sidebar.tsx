@@ -1,4 +1,4 @@
-import { Truck, Users, Package, Tag } from "lucide-react";
+import { Truck, Users, Package, Tag ,Home} from "lucide-react";
 import React from "react";
 import { useActiveTab } from "../context/ActiveTabContext";
 
@@ -8,7 +8,7 @@ type MenuItem = {
 };
 
 const menu: MenuItem[] = [
-	{ name: "Summary", icon: Package },
+	{ name: "Summary", icon: Home },
 	{ name: "Inventory Report", icon: Package },
 	{ name: "Customer Report", icon: Users },
 	{ name: "Supplier Report", icon: Truck },
@@ -27,13 +27,13 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
 			   className={`fixed top-0 left-0 h-screen p-4 shadow-lg transition-all duration-300 ease-in-out border-r flex flex-col items-center z-30 ${collapsed ? "w-20" : "w-64"}`}
 			   style={{
 				   background: "hsl(var(--sidebar-background))",
-				   color: "hsl(var(--sidebar-foreground))",
-				   borderColor: "hsl(var(--sidebar-border))"
+				//    color: "hsl(var(--sidebar-foreground))",
+				//    borderColor: "hsl(var(--sidebar-border))"
 			   }}
 		   >
 			<div className="relative w-full flex flex-col items-center">
-				<button
-					className="absolute right-[-28px] top-4 p-1 rounded bg-black text-white hover:bg-black/90 transition-colors16"
+				{/* <button
+					className="sidebar-toggle-btn"
 					onClick={() => setCollapsed(!collapsed)}
 					title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
 				>
@@ -45,7 +45,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
 							<polyline points="11 17 6 12 11 7" />
 						)}
 					</svg>
-				</button>
+				</button> */}
 				<h1
 					className={`text-2xl font-semibold mb-5 tracking-wide drop-shadow transition-all duration-300 flex items-center ${collapsed ? "justify-center" : "gap-2"}`}
 					style={{ color: "hsl(var(--warning))" }}
@@ -69,12 +69,12 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
 							className={`flex items-center ${collapsed ? "justify-center" : ""} gap-2 p-2 rounded-lg cursor-pointer mb-2 font-medium transition-all duration-200 ease-in-out w-full
 								${activeTab === item.name
 									? "shadow-md scale-[1.04]"
-									: "hover:bg-[hsl(var(--sidebar-accent))] hover:text-[hsl(var(--warning))]"}
+									: "hover:bg-[hsl(var(--foreground)/0.09)] hover:text-[hsl(var(--foreground)/0.85)]"}
 							`}
 							style={activeTab === item.name
 								? {
-										background: "hsl(var(--warning))",
-										color: "hsl(var(--warning-foreground))"
+										background: "hsl(var(--foreground) / 0.7)",
+										color: "hsl(var(--success-foreground))"
 									}
 								: {}}
 						>
