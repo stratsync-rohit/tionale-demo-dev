@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchInventory } from "../../slices/inventorySlice";
 import type { RootState } from "../../store";
@@ -23,6 +23,7 @@ import {
   Tag,
   RefreshCw,
   Flag,
+  Loader2,
 } from "lucide-react";
 
 import type { Filters } from "../../types/filters";
@@ -63,6 +64,10 @@ export function InventoryTable() {
   const handlePageChange = (newPage: number) => {
     if (newPage < 1) return;
     dispatch(fetchInventory({ page: newPage, limit: PAGE_SIZE }) as any);
+  };
+
+  const handleRefresh = () => {
+    dispatch(fetchInventory({ page: 1, limit: PAGE_SIZE }) as any);
   };
 
   /* 🔍 FILTER */
@@ -109,14 +114,14 @@ export function InventoryTable() {
 
             <input
               placeholder="SKU"
-              className="h-7 w-20 rounded-md border border-slate-200 bg-white px-2 text-[11px] outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+              className="h-7 w-20 rounded-md border border-slate-200 bg-white px-2 text-[11px] outline-none "
               value={filters.sku}
               onChange={(e) => setFilters({ ...filters, sku: e.target.value })}
             />
 
             <input
               placeholder="Desc"
-              className="h-7 w-28 rounded-md border border-slate-200 bg-white px-2 text-[11px] outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100 sm:w-32"
+              className="h-7 w-28 rounded-md border border-slate-200 bg-white px-2 text-[11px] outline-none sm:w-32"
               value={filters.description}
               onChange={(e) =>
                 setFilters({ ...filters, description: e.target.value })
@@ -124,7 +129,7 @@ export function InventoryTable() {
             />
 
             <select
-              className="h-7 rounded-md border border-slate-200 bg-white px-2 text-[11px] outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+              className="h-7 rounded-md border border-slate-200 bg-white px-2 text-[11px] outline-none "
               value={filters.key}
               onChange={(e) => setFilters({ ...filters, key: e.target.value })}
             >
@@ -137,7 +142,7 @@ export function InventoryTable() {
             <input
               type="number"
               placeholder="Age"
-              className="h-7 w-14 rounded-md border border-slate-200 bg-white px-2 text-[11px] outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+              className="h-7 w-14 rounded-md border border-slate-200 bg-white px-2 text-[11px] outline-none "
               value={filters.age}
               onChange={(e) => setFilters({ ...filters, age: e.target.value })}
             />
@@ -145,7 +150,7 @@ export function InventoryTable() {
             <input
               type="number"
               placeholder="SiH"
-              className="h-7 w-14 rounded-md border border-slate-200 bg-white px-2 text-[11px] outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+              className="h-7 w-14 rounded-md border border-slate-200 bg-white px-2 text-[11px] outline-none"
               value={filters.sih}
               onChange={(e) => setFilters({ ...filters, sih: e.target.value })}
             />
@@ -170,7 +175,9 @@ export function InventoryTable() {
       {/* TABLE */}
       <div className="overflow-x-auto">
         {loading ? (
-          <div className="p-3 text-[11px]">Loading...</div>
+          <div className="p-4 flex items-center justify-center">
+            <Loader2 className="h-4 w-4 animate-spin text-slate-600" />
+          </div>
         ) : error ? (
           <div className="p-3 text-[11px] text-red-500">{error}</div>
         ) : (
@@ -195,7 +202,8 @@ export function InventoryTable() {
 
             <tbody>
               <AnimatePresence>
-                {filteredItems.map((row: any) => {
+                {filteredItems.length > 0 ? (
+                  filteredItems.map((row: any) => {
                   const isOpen = expandedRow === row.sku;
                   const keyLevel = String(row.keyness ?? "").toUpperCase();
                   const sku = String(row?.sku ?? "-");
@@ -315,13 +323,24 @@ export function InventoryTable() {
                         </td>
                       </tr>
 
-                      {/* 🔥 EXPANSION */}
-                      {/* 🔥 EXPANSION */}
-                      {isOpen && (
-                        <tr>
-                          <td colSpan={13} className="p-0">
-                            <div className="bg-[#f8fafc] border-t border-slate-200 px-3 py-3 space-y-3">
-                              {/* 🔹 STOCK BREAKDOWN */}
+                      
+                      <AnimatePresence>
+                        {isOpen && (
+                          <motion.tr
+                            key={`expansion-${row.sku}`}
+                            initial={{ opacity: 0, height: 0, marginTop: 0 }}
+                            animate={{ opacity: 1, height: "auto", marginTop: 0 }}
+                            exit={{ opacity: 0, height: 0, marginTop: 0 }}
+                            transition={{ duration: 0.35, ease: "easeOut" }}
+                          >
+                            <td colSpan={13} className="p-0">
+                              <motion.div 
+                                className="bg-[#f8fafc] border-t border-slate-200 px-3 py-3 space-y-3 overflow-hidden"
+                                initial={{ opacity: 0, y: -20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.35, delay: 0.05, ease: "easeOut" }}
+                              >
+                            
                               <div className="rounded-xl border border-slate-200 bg-white p-3">
                                 <h3 className="mb-3 flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-500">
                                   <BarChart3 size={14} />
@@ -375,7 +394,7 @@ export function InventoryTable() {
                                 </div>
                               </div>
 
-                              {/* 🔹 COST + TO COVER */}
+                           
                               <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                                 {/* COST */}
                                 <div className="rounded-xl border border-slate-200 bg-white p-3">
@@ -458,7 +477,7 @@ export function InventoryTable() {
                                 </div>
                               </div>
 
-                              {/* 🔹 WAREHOUSE */}
+                           
                               <div className="rounded-xl border border-slate-200 bg-white p-3">
                                 <h3 className="mb-3 flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-500">
                                   <Warehouse size={14} />
@@ -496,7 +515,7 @@ export function InventoryTable() {
                                 </table>
                               </div>
 
-                              {/* 🔹 SUPPLIER + CUSTOMERS */}
+                             
                               <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                                 {/* SUPPLIER */}
                                 <div className="rounded-xl border border-slate-200 bg-white p-3">
@@ -556,13 +575,31 @@ export function InventoryTable() {
                                   </div>
                                 </div>
                               </div>
-                            </div>
-                          </td>
-                        </tr>
-                      )}
+                              </motion.div>
+                            </td>
+                          </motion.tr>
+                        )}
+                      </AnimatePresence>
                     </React.Fragment>
                   );
-                })}
+                  })
+                ) : (
+                  <tr>
+                    <td colSpan={13} className="py-8 text-center">
+                      <div className="flex flex-col items-center gap-2">
+                        <span className="text-xs text-slate-500">No data</span>
+                        <button
+                          type="button"
+                          onClick={handleRefresh}
+                          className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 transition hover:bg-slate-100"
+                        >
+                          <RefreshCw className="h-3 w-3" />
+                          Refresh
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                )}
               </AnimatePresence>
             </tbody>
           </table>
@@ -576,11 +613,19 @@ export function InventoryTable() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px] text-slate-600">
-            {PAGE_SIZE} / page
-          </span>
+      
 
           <span className="text-slate-600">Page {page}</span>
+
+          <button
+            className="rounded-md border border-slate-300 bg-white px-2 py-1 text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+            onClick={() => handlePageChange(1)}
+            disabled={page === 1 || loading}
+            aria-label="Go to first page"
+            title="First page"
+          >
+            <ChevronsLeft size={14} />
+          </button>
 
           <button
             className="rounded-md border border-slate-300 bg-white px-2 py-1 text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
@@ -588,7 +633,7 @@ export function InventoryTable() {
             disabled={page === 1 || loading}
             aria-label="Previous page"
           >
-            <ChevronsLeft size={14} />
+            <ChevronRight size={12} style={{ transform: 'rotate(180deg)' }} />
           </button>
 
           <button
@@ -597,7 +642,7 @@ export function InventoryTable() {
             disabled={loading || (items && items.length < PAGE_SIZE)}
             aria-label="Next page"
           >
-            <ChevronsRight size={14} />
+            <ChevronRight size={12} />
           </button>
         </div>
       </div>

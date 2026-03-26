@@ -1,5 +1,6 @@
 import { Truck, Users, Package, Tag } from "lucide-react";
 import React from "react";
+import { useActiveTab } from "../context/ActiveTabContext";
 
 type MenuItem = {
 	name: string;
@@ -15,13 +16,12 @@ const menu: MenuItem[] = [
 ];
 
 interface SidebarProps {
-	active: string;
-	setActive: (name: string) => void;
 	collapsed: boolean;
 	setCollapsed: (collapsed: boolean) => void;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ active, setActive, collapsed, setCollapsed }) => {
+const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
+	const { activeTab, setActiveTab } = useActiveTab();
 	return (
 		   <div
 			   className={`fixed top-0 left-0 h-screen p-4 shadow-lg transition-all duration-300 ease-in-out border-r flex flex-col items-center z-30 ${collapsed ? "w-20" : "w-64"}`}
@@ -39,9 +39,10 @@ const Sidebar: React.FC<SidebarProps> = ({ active, setActive, collapsed, setColl
 				>
 					<svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-chevrons-left">
 						{collapsed ? (
-							<polyline points="11 17 6 12 11 7" />
-						) : (
 							<polyline points="13 7 18 12 13 17" />
+							
+						) : (
+							<polyline points="11 17 6 12 11 7" />
 						)}
 					</svg>
 				</button>
@@ -64,13 +65,13 @@ const Sidebar: React.FC<SidebarProps> = ({ active, setActive, collapsed, setColl
 					{menu.map((item) => (
 						<div
 							key={item.name}
-							onClick={() => setActive(item.name)}
+							onClick={() => setActiveTab(item.name)}
 							className={`flex items-center ${collapsed ? "justify-center" : ""} gap-2 p-2 rounded-lg cursor-pointer mb-2 font-medium transition-all duration-200 ease-in-out w-full
-								${active === item.name
+								${activeTab === item.name
 									? "shadow-md scale-[1.04]"
 									: "hover:bg-[hsl(var(--sidebar-accent))] hover:text-[hsl(var(--warning))]"}
 							`}
-							style={active === item.name
+							style={activeTab === item.name
 								? {
 										background: "hsl(var(--warning))",
 										color: "hsl(var(--warning-foreground))"

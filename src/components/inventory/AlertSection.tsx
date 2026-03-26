@@ -1,4 +1,4 @@
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Loader2, RefreshCw } from "lucide-react";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState, AppDispatch } from "../../store";
@@ -57,6 +57,10 @@ export function AlertSection() {
     dispatch(fetchAlertItems());
   }, [dispatch]);
 
+  const handleRefresh = () => {
+    dispatch(fetchAlertItems());
+  };
+
   return (
     <div className="rounded-lg border border-destructive/30 bg-destructive/5">
 
@@ -83,8 +87,8 @@ export function AlertSection() {
       <div className="p-2">
 
         {loading ? (
-          <div className="p-4 text-center text-xs text-muted-foreground">
-            Loading...
+          <div className="p-4 flex items-center justify-center">
+            <Loader2 className="h-4 w-4 animate-spin text-destructive" />
           </div>
         ) : error ? (
           <div className="p-4 text-center text-xs text-destructive">
@@ -162,9 +166,19 @@ export function AlertSection() {
                   <tr>
                     <td
                       colSpan={7}
-                      className="py-6 text-center text-xs text-muted-foreground"
+                      className="py-6 text-center"
                     >
-                      No risk items
+                      <div className="flex flex-col items-center gap-2">
+                        <span className="text-xs text-muted-foreground">No data</span>
+                        <button
+                          type="button"
+                          onClick={handleRefresh}
+                          className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-medium text-foreground hover:bg-muted transition"
+                        >
+                          <RefreshCw className="h-3 w-3" />
+                          Refresh
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 )}

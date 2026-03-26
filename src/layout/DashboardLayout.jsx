@@ -9,9 +9,10 @@ import CustomerReport from "../pages/CustomerReport";
 import Summary from "../pages/Summary";
 import Inventory from "../pages/Inventory";
 import BrandReportPage from "../pages/BrandReportPage";
+import { ActiveTabProvider, useActiveTab } from "../context/ActiveTabContext";
 
-export default function DashboardLayout() {
-  const [active, setActive] = useState("Summary");
+function DashboardLayoutContent() {
+  const { activeTab } = useActiveTab();
   const [collapsed, setCollapsed] = useState(false);
   const [countryTime, setCountryTime] = useState("");
   const [todayDate, setTodayDate] = useState("");
@@ -48,20 +49,28 @@ export default function DashboardLayout() {
 
   return (
     <div>
-      <Sidebar active={active} setActive={setActive} collapsed={collapsed} setCollapsed={setCollapsed} />
+      <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} />
       <div
         className="flex-1 flex flex-col"
         style={{ marginLeft: collapsed ? '5rem' : '16rem', transition: 'margin-left 0.3s' }}
       >
         <Header nData={todayDate} countryTime={countryTime} countryName={countryName} />
         <div className="flex-1" style={{ paddingTop: '48px' }}>
-          {active === "Summary" && <Summary />}
-          {active === "Inventory Report" && <Inventory />}
-          {active === "Customer Report" && <CustomerReport />}
-          {active === "Supplier Report" && <SupplierReport />}
-          {active === "Brand Report" && <BrandReportPage />}
+          {activeTab === "Summary" && <Summary />}
+          {activeTab === "Inventory Report" && <Inventory />}
+          {activeTab === "Customer Report" && <CustomerReport />}
+          {activeTab === "Supplier Report" && <SupplierReport />}
+          {activeTab === "Brand Report" && <BrandReportPage />}
         </div>
       </div>
     </div>
+  );
+}
+
+export default function DashboardLayout() {
+  return (
+    <ActiveTabProvider>
+      <DashboardLayoutContent />
+    </ActiveTabProvider>
   );
 }

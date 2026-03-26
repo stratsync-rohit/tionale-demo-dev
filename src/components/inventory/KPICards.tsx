@@ -7,6 +7,7 @@ import {
   ShoppingCart,
   ClipboardList,
   BarChart3,
+  Loader2,
 } from "lucide-react";
 import type { RootState, AppDispatch } from "../../store";
 import { fetchKPIs } from "../../slices/kpiSlice";
@@ -70,12 +71,23 @@ export function KPICards() {
 
   if (loading) {
     return (
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        {Array.from({ length: 6 }).map((_, i) => (
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
+        {cards.map((card) => (
           <div
-            key={i}
-            className="h-20 rounded-lg border animate-pulse bg-muted"
-          />
+            key={card.title}
+            className="rounded-lg border bg-card p-3 shadow-sm"
+          >
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-[10px] sm:text-xs text-muted-foreground font-medium">
+                {card.title}
+              </span>
+              <card.icon className={`w-4 h-4 ${card.color} opacity-40`} />
+            </div>
+
+            <div className="flex items-center justify-center py-2">
+              <Loader2 className="h-4 w-4 animate-spin text-primary" />
+            </div>
+          </div>
         ))}
       </div>
     );
@@ -89,7 +101,13 @@ export function KPICards() {
     );
   }
 
-  if (!kpis) return null;
+  if (!kpis || Object.keys(kpis).length === 0) {
+    return (
+      <div className="rounded-lg border border-dashed bg-card p-4 text-center text-xs text-muted-foreground">
+        No data
+      </div>
+    );
+  }
 
   /* ---------- UI ---------- */
 
