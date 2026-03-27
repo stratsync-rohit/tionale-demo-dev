@@ -32,6 +32,7 @@ export function InventoryTable() {
   const PAGE_SIZE = 10;
   const [actionMenu, setActionMenu] = useState<string | null>(null);
   const [expandedRow, setExpandedRow] = useState<string | null>(null);
+  const tableRef = React.useRef<HTMLDivElement>(null);
 
   const [filters, setFilters] = useState<Filters>({
     sku: "",
@@ -64,6 +65,7 @@ export function InventoryTable() {
   const handlePageChange = (newPage: number) => {
     if (newPage < 1) return;
     dispatch(fetchInventory({ page: newPage, limit: PAGE_SIZE }) as any);
+    tableRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const handleRefresh = () => {
@@ -173,9 +175,9 @@ export function InventoryTable() {
       </div>
 
       {/* TABLE */}
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto min-h-[360px]" ref={tableRef}>
         {loading ? (
-          <div className="p-4 flex items-center justify-center">
+          <div className="flex items-center justify-center min-h-[360px]">
             <Loader2 className="h-4 w-4 animate-spin text-slate-600" />
           </div>
         ) : error ? (
@@ -190,12 +192,12 @@ export function InventoryTable() {
                 <th className="px-2.5 py-1.5 text-left">Key</th>
                 <th className="px-2.5 py-1.5 text-right">SiH</th>
                 <th className="px-2.5 py-1.5 text-right">COW</th>
-                <th className="px-2.5 py-1.5 text-right">PPO</th>
+                {/* <th className="px-2.5 py-1.5 text-right">PPO</th> */}
                 <th className="px-2.5 py-1.5 text-right">PSO</th>
                 <th className="px-2.5 py-1.5 text-right">Net</th>
                 <th className="px-2.5 py-1.5 text-right">Age</th>
-                <th className="px-2.5 py-1.5 text-right">60d</th>
-                <th className="px-2.5 py-1.5 text-right">90d</th>
+                {/* <th className="px-2.5 py-1.5 text-right">60d</th>
+                <th className="px-2.5 py-1.5 text-right">90d</th> */}
                 <th className="px-2.5 py-1.5 text-left">Action</th>
               </tr>
             </thead>
@@ -261,9 +263,9 @@ export function InventoryTable() {
                         <td className="inventory-table-cell-value">
                           {toDisplayValue(row?.cow_quantity)}
                         </td>
-                        <td className="inventory-table-cell-value">
+                        {/* <td className="inventory-table-cell-value">
                           {toDisplayValue(row?.ppo_quanity)}
-                        </td>
+                        </td> */}
                         <td className="inventory-table-cell-value">
                           {toDisplayValue(row?.pso_quanity)}
                         </td>
@@ -276,13 +278,13 @@ export function InventoryTable() {
                           {meanAgeInDays}
                         </td>
 
-                        <td className="inventory-table-cell-value">
+                        {/* <td className="inventory-table-cell-value">
                           {skusGt60Days}
                         </td>
 
                         <td className="inventory-table-cell-value">
                           {skusGt90Days}
-                        </td>
+                        </td> */}
 
                         <td className="inventory-table-action-cell">
                           <button

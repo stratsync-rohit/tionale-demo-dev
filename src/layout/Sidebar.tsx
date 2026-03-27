@@ -1,6 +1,7 @@
 import { Truck, Users, Package, Tag ,Home} from "lucide-react";
 import React from "react";
 import { useActiveTab } from "../context/ActiveTabContext";
+import { BRANDING_CONFIG } from "../config/branding";
 
 type MenuItem = {
 	name: string;
@@ -48,17 +49,17 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
 				</button> */}
 				<h1
 					className={`text-2xl font-semibold mb-5 tracking-wide drop-shadow transition-all duration-300 flex items-center ${collapsed ? "justify-center" : "gap-2"}`}
-					style={{ color: "hsl(var(--warning))" }}
 				>
 					<img
-						src="https://www.stratsync.ai/images/logo_.png"
-						alt="StratSync logo"
+						src={BRANDING_CONFIG.logoUrl}
+						alt=" logo"
 						className="w-7 h-7 object-contain"
 					/>
 					<span
-						className={`transition-all duration-300 whitespace-nowrap ${collapsed ? "opacity-0 w-0 overflow-hidden" : "opacity-100 w-auto"}`}
+						className={`transition-all duration-300  whitespace-nowrap ${collapsed ? "opacity-0 w-0 overflow-hidden" : "opacity-100 w-auto"}`}
+						style={{ color: BRANDING_CONFIG.appNameColor }}
 					>
-						StratSync
+						{BRANDING_CONFIG.appName}
 					</span>
 				</h1>
 				<div className="flex flex-col w-full items-center">

@@ -1,4 +1,4 @@
-@layer base {
+/* @layer base {
   .client-theme {
     --background: 48 100% 97%;
     --foreground: 45 80% 20%;
@@ -34,5 +34,58 @@
     --input: 48 30% 88%;
 
     --sidebar-highlight: 48 100% 95%;
+  }
+} */
+
+@layer base {
+  .client-theme {
+    /* 🌑 MAIN BACKGROUND (light area) */
+    --background: 210 20% 96%;
+    --foreground: 215 25% 20%;
+
+    /* 🧾 CARDS */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 20%;
+
+    /* 🔵 PRIMARY (buttons / highlights) */
+    --primary: 215 35% 28%;
+    --primary-foreground: 0 0% 100%;
+
+    /* ⚪ SECONDARY */
+    --secondary: 210 20% 92%;
+    --secondary-foreground: 215 25% 25%;
+
+    /* 💤 MUTED */
+    --muted: 210 20% 94%;
+    --muted-foreground: 215 10% 45%;
+
+    /* ✨ ACCENT */
+    --accent: 210 20% 90%;
+    --accent-foreground: 215 25% 25%;
+
+    /* ❌ DESTRUCTIVE */
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* ✅ SUCCESS */
+    --success: 140 60% 40%;
+    --success-foreground: 0 0% 100%;
+
+    /* ⚠️ WARNING */
+    --warning: 35 95% 55%;
+    --warning-foreground: 35 100% 10%;
+
+    /* 🔲 BORDER / INPUT */
+    --border: 210 15% 88%;
+    --input: 210 15% 88%;
+
+    /* 🌙 SIDEBAR (MAIN HERO PART 🔥) */
+    --sidebar-bg: 215 35% 20%;
+    --sidebar-foreground: 210 20% 85%;
+    --sidebar-active: 215 30% 30%;
+    --sidebar-highlight: 215 30% 26%;
   }
 }
