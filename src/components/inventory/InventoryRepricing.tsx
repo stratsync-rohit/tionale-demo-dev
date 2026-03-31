@@ -12,6 +12,61 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+
+// TODO: Replace this array with API data later
+const DUMMY_SKU_DATA = [
+  {
+    sku: "GUCCI BLOOM EDP INTENSE 100ML",
+    currentPrice: 85,
+    costPrice: 42,
+    stock: 840,
+    ageDays: 105,
+    category: "Eau de Parfum",
+  },
+  {
+    sku: "CALVIN KLEIN EUPHORIA EDP 50ML",
+    currentPrice: 52,
+    costPrice: 22,
+    stock: 1200,
+    ageDays: 92,
+    category: "Eau de Parfum",
+  },
+  {
+    sku: "BURBERRY HER LONDON DREAM EDP 100ML",
+    currentPrice: 78,
+    costPrice: 38,
+    stock: 560,
+    ageDays: 88,
+    category: "Eau de Parfum",
+  },
+
+  // ✅ New SKUs
+  {
+    sku: "DIOR SAUVAGE EDP 100ML",
+    currentPrice: 95,
+    costPrice: 50,
+    stock: 670,
+    ageDays: 110,
+    category: "Eau de Parfum",
+  },
+  {
+    sku: "VERSACE EROS EDT 100ML",
+    currentPrice: 88,
+    costPrice: 44,
+    stock: 920,
+    ageDays: 97,
+    category: "Eau de Toilette",
+  },
+  {
+    sku: "YSL BLACK OPIUM EDP 90ML",
+    currentPrice: 102,
+    costPrice: 55,
+    stock: 480,
+    ageDays: 120,
+    category: "Eau de Parfum",
+  },
+];
+
 const InventoryRepricing = () => {
   const [repricingDiscounts, setRepricingDiscounts] = useState<Record<string, number>>({
     "GUCCI BLOOM EDP INTENSE 100ML": 15,
@@ -21,35 +76,8 @@ const InventoryRepricing = () => {
   const [repricingRunning, setRepricingRunning] = useState(false);
   const [repricingComplete, setRepricingComplete] = useState(false);
 
-  const repricingSkus = useMemo(
-    () => [
-      {
-        sku: "GUCCI BLOOM EDP INTENSE 100ML",
-        currentPrice: 85,
-        costPrice: 42,
-        stock: 840,
-        ageDays: 105,
-        category: "Eau de Parfum",
-      },
-      {
-        sku: "CALVIN KLEIN EUPHORIA EDP 50ML",
-        currentPrice: 52,
-        costPrice: 22,
-        stock: 1200,
-        ageDays: 92,
-        category: "Eau de Parfum",
-      },
-      {
-        sku: "BURBERRY HER LONDON DREAM EDP 100ML",
-        currentPrice: 78,
-        costPrice: 38,
-        stock: 560,
-        ageDays: 88,
-        category: "Eau de Parfum",
-      },
-    ],
-    []
-  );
+  // Use the dummy array for now, replace with API data later
+  const repricingSkus = useMemo(() => DUMMY_SKU_DATA, []);
 
   const repricingResults = useMemo(() => {
     return repricingSkus.map((item) => {
