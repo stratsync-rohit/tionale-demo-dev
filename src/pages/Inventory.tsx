@@ -3,6 +3,7 @@ import { KPICards } from "@/components/inventory/KPICards";
 import { AlertSection } from "@/components/inventory/AlertSection";
 import ToCoverSection from "@/components/inventory/ToCoverSection";
 import { InventoryTable } from "@/components/inventory/InventoryTable";
+import InventoryRepricing from "@/components/inventory/InventoryRepricing";
 
 
 const Inventory = () => {
@@ -14,6 +15,7 @@ const Inventory = () => {
       <ToCoverSection />
       
       <InventoryTable />
+      <InventoryRepricing />
     </main>
   );
 };

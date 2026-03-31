@@ -101,6 +101,9 @@ export function InventoryTable() {
     meta?.skus_gt_60_days ?? toNumber(items?.[0]?.skus_gt_60_days);
   const warningCount =
     meta?.skus_gt_90_days ?? toNumber(items?.[0]?.skus_gt_90_days);
+  const hasRows = (items?.length ?? 0) > 0;
+  const isInitialLoading = loading && !hasRows;
+  const isPageLoading = loading && hasRows;
 
   return (
     <div className="inventory-table-shell">
@@ -175,37 +178,44 @@ export function InventoryTable() {
       </div>
 
       {/* TABLE */}
-      <div className="overflow-x-auto min-h-[360px]" ref={tableRef}>
-        {loading ? (
+      <div className="relative overflow-x-auto min-h-[360px]" ref={tableRef}>
+        {isInitialLoading ? (
           <div className="flex items-center justify-center min-h-[360px]">
             <Loader2 className="h-4 w-4 animate-spin text-slate-600" />
           </div>
         ) : error ? (
           <div className="p-3 text-[11px] text-red-500">{error}</div>
         ) : (
-          <table className="w-full text-[11px] sm:text-xs">
-            <thead className="inventory-table-head">
-              <tr>
-                <th className="w-8"></th>
-                <th className="px-2.5 py-1.5 text-left">SKU</th>
-                <th className="px-2.5 py-1.5 text-left">Description</th>
-                <th className="px-2.5 py-1.5 text-left">Key</th>
-                <th className="px-2.5 py-1.5 text-right">SiH</th>
-                <th className="px-2.5 py-1.5 text-right">COW</th>
-                {/* <th className="px-2.5 py-1.5 text-right">PPO</th> */}
-                <th className="px-2.5 py-1.5 text-right">PSO</th>
-                <th className="px-2.5 py-1.5 text-right">Net</th>
-                <th className="px-2.5 py-1.5 text-right">Age</th>
-                {/* <th className="px-2.5 py-1.5 text-right">60d</th>
-                <th className="px-2.5 py-1.5 text-right">90d</th> */}
-                <th className="px-2.5 py-1.5 text-left">Action</th>
-              </tr>
-            </thead>
+          <>
+            {isPageLoading && (
+              <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-white/35">
+                <Loader2 className="h-4 w-4 animate-spin text-slate-600" />
+              </div>
+            )}
 
-            <tbody>
-              <AnimatePresence>
-                {filteredItems.length > 0 ? (
-                  filteredItems.map((row: any) => {
+            <table className="w-full text-[11px] sm:text-xs">
+              <thead className="inventory-table-head">
+                <tr>
+                  <th className="w-8"></th>
+                  <th className="px-2.5 py-1.5 text-left">SKU</th>
+                  <th className="px-2.5 py-1.5 text-left">Description</th>
+                  <th className="px-2.5 py-1.5 text-left">Key</th>
+                  <th className="px-2.5 py-1.5 text-right">SiH</th>
+                  <th className="px-2.5 py-1.5 text-right">COW</th>
+                  {/* <th className="px-2.5 py-1.5 text-right">PPO</th> */}
+                  <th className="px-2.5 py-1.5 text-right">PSO</th>
+                  <th className="px-2.5 py-1.5 text-right">Net</th>
+                  <th className="px-2.5 py-1.5 text-right">Age</th>
+                  {/* <th className="px-2.5 py-1.5 text-right">60d</th>
+                  <th className="px-2.5 py-1.5 text-right">90d</th> */}
+                  <th className="px-2.5 py-1.5 text-left">Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <AnimatePresence>
+                  {filteredItems.length > 0 ? (
+                    filteredItems.map((row: any) => {
                   const isOpen = expandedRow === row.sku;
                   const keyLevel = String(row.keyness ?? "").toUpperCase();
                   const sku = String(row?.sku ?? "-");
@@ -584,27 +594,28 @@ export function InventoryTable() {
                       </AnimatePresence>
                     </React.Fragment>
                   );
-                  })
-                ) : (
-                  <tr>
-                    <td colSpan={13} className="py-8 text-center">
-                      <div className="flex flex-col items-center gap-2">
-                        <span className="text-xs text-slate-500">No data</span>
-                        <button
-                          type="button"
-                          onClick={handleRefresh}
-                          className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 transition hover:bg-slate-100"
-                        >
-                          <RefreshCw className="h-3 w-3" />
-                          Refresh
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                )}
-              </AnimatePresence>
-            </tbody>
-          </table>
+                    })
+                  ) : (
+                    <tr>
+                      <td colSpan={13} className="py-8 text-center">
+                        <div className="flex flex-col items-center gap-2">
+                          <span className="text-xs text-slate-500">No data</span>
+                          <button
+                            type="button"
+                            onClick={handleRefresh}
+                            className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 transition hover:bg-slate-100"
+                          >
+                            <RefreshCw className="h-3 w-3" />
+                            Refresh
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                </AnimatePresence>
+              </tbody>
+            </table>
+          </>
         )}
       </div>
 
