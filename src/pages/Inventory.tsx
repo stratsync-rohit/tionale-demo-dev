@@ -6,16 +6,17 @@ import { InventoryTable } from "@/components/inventory/InventoryTable";
 import InventoryRepricing from "@/components/inventory/InventoryRepricing";
 
 
+
 const Inventory = () => {
   return (
     <main className="flex-1 p-2 md:p-6 space-y-4 md:space-y-6 transition-all duration-300 mt-16 md:mt-0 overflow-x-auto">
       <DashboardHeader />
       <KPICards />
-      <AlertSection />
-      <ToCoverSection />
+<AlertSection />
+       <ToCoverSection /> 
       
-      <InventoryTable />
-      <InventoryRepricing />
+          <InventoryTable />
+      {/* <InventoryRepricing /> */}
     </main>
   );
 };

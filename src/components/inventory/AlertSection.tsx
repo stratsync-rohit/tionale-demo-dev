@@ -61,31 +61,37 @@ export function AlertSection() {
     dispatch(fetchAlertItems());
   };
 
+  const firstItem = items && items.length > 0 ? items[0] : null;
+  const headers = firstItem
+    ? [
+        firstItem.sku?.title || "SKU",
+        firstItem.description?.title || "Desc",
+        firstItem.sih_quantity?.title || "SiH",
+        firstItem.cow_quantity?.title || "COW",
+        firstItem.pso_quantity?.title || "PSO",
+        firstItem.ppo_quantity?.title || "PPO",
+        firstItem.net_inventory_quantity?.title || "Net Inv",
+      ]
+    : ["SKU", "Desc", "SiH", "COW", "PSO", "PPO", "Net Inv"];
+
   return (
     <div className="rounded-lg border border-destructive/30 bg-destructive/5">
-
       {/* HEADER */}
       <div className="flex items-center justify-between px-3 py-2 border-b border-destructive/20">
-
         <div className="flex items-center gap-2">
           <div className="p-1 rounded bg-destructive/10">
             <AlertTriangle className="w-3.5 h-3.5 text-destructive" />
           </div>
-
           <h3 className="text-xs font-semibold text-foreground">
             Key Items — Need Inventory
           </h3>
         </div>
-
         <span className="text-[10px] font-semibold text-destructive bg-destructive/10 px-2 py-0.5 rounded-full">
           {meta?.sku_at_risk_count || 0} SKUs
         </span>
-
       </div>
-
       {/* BODY */}
       <div className="p-2">
-
         {loading ? (
           <div className="p-4 flex items-center justify-center">
             <Loader2 className="h-4 w-4 animate-spin text-destructive" />
@@ -96,62 +102,48 @@ export function AlertSection() {
           </div>
         ) : (
           <div className="overflow-x-auto rounded-md border">
-
             <table className="w-full text-xs">
-
               {/* HEADER */}
               <thead className="bg-muted text-muted-foreground">
                 <tr>
-                  <th className="px-2 py-2 text-left">SKU</th>
-                  <th className="px-2 py-2 text-left">Desc</th>
-
-                  <th className="px-2 py-2 text-right">SiH</th>
-                  <th className="px-2 py-2 text-right">COW</th>
-                  <th className="px-2 py-2 text-right">PSO</th>
-                  <th className="px-2 py-2 text-right">PPO</th>
-
-                  <th className="px-2 py-2 text-right text-destructive">
-                    Net
-                  </th>
+                  <th className="px-2 py-2 text-left">{headers[0]}</th>
+                  <th className="px-2 py-2 text-left">{headers[1]}</th>
+                  <th className="px-2 py-2 text-right">{headers[2]}</th>
+                  <th className="px-2 py-2 text-right">{headers[3]}</th>
+                  <th className="px-2 py-2 text-right">{headers[4]}</th>
+                  <th className="px-2 py-2 text-right">{headers[5]}</th>
+                  <th className="px-2 py-2 text-right text-destructive">{headers[6]}</th>
                 </tr>
               </thead>
-
               {/* BODY */}
               <tbody>
                 {items?.length > 0 ? (
                   items.map((item: any) => {
-                    const net = item.net_inventory_quantity ?? 0;
+                    const net = item.net_inventory_quantity?.value ?? 0;
                     const isCritical = net <= 0;
-
                     return (
                       <tr
-                        key={item.sku}
+                        key={item.sku?.value || Math.random()}
                         className="border-t hover:bg-muted/40 transition"
                       >
                         <td className="px-2 py-2 font-mono text-[11px]">
-                          {item.sku}
+                          {item.sku?.value ?? "-"}
                         </td>
-
                         <td className="px-2 py-2 max-w-[140px] truncate">
-                          {item.description}
+                          {item.description?.value ?? "-"}
                         </td>
-
                         <td className="px-2 py-2 text-right">
-                          {item.sih_quanity ?? "-"}
+                          {item.sih_quanity?.value ?? "-"}
                         </td>
-
                         <td className="px-2 py-2 text-right">
-                          {item.cow_quantity ?? "-"}
+                          {item.cow_quantity?.value ?? "-"}
                         </td>
-
                         <td className="px-2 py-2 text-right">
-                          {item.pso_quanity ?? "-"}
+                          {item.pso_quanity?.value ?? "-"}
                         </td>
-
                         <td className="px-2 py-2 text-right">
-                          {item.ppo_quanity ?? "-"}
+                          {item.ppo_quanity?.value ?? "-"}
                         </td>
-
                         <td
                           className={`px-2 py-2 text-right font-semibold ${
                             isCritical ? "text-destructive" : "text-foreground"

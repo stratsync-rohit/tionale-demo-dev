@@ -2,6 +2,10 @@ import React, { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchInventory } from "../../slices/inventorySlice";
+import { fetchCostDistribution } from "../../slices/costDistributionSlice";
+import { fetchWarehouseBreakdown } from "../../slices/warehouseBreakdownSlice";
+import { fetchKeyCustomers } from "../../slices/keyCustomersSlice";
+import { fetchKeySuppliers } from "../../slices/keySuppliersSlice";
 import type { RootState } from "../../store";
 
 import {
@@ -43,6 +47,11 @@ export function InventoryTable() {
   });
 
   const dispatch = useDispatch();
+  const { loading: costLoading, error: costError, data: costData } = useSelector((state: RootState) => state.costDistribution);
+  const { loading: warehouseLoading, error: warehouseError, data: warehouseData } = useSelector((state: RootState) => state.warehouseBreakdown);
+
+  const { loading: keyCustomersLoading, error: keyCustomersError, data: keyCustomersData } = useSelector((state: RootState) => state.keyCustomers);
+  const { loading: keySuppliersLoading, error: keySuppliersError, data: keySuppliersData } = useSelector((state: RootState) => state.keySuppliers);
 
   const { loading, error, meta, items, page, limit } = useSelector(
     (state: RootState) => state.inventory,
@@ -104,6 +113,19 @@ export function InventoryTable() {
   const hasRows = (items?.length ?? 0) > 0;
   const isInitialLoading = loading && !hasRows;
   const isPageLoading = loading && hasRows;
+
+  // Handle row expand: fetch cost distribution for SKU
+  const handleExpandRow = (sku: string) => {
+    if (expandedRow === sku) {
+      setExpandedRow(null);
+    } else {
+      setExpandedRow(sku);
+      dispatch(fetchCostDistribution(sku) as any);
+      dispatch(fetchWarehouseBreakdown(sku) as any);
+      dispatch(fetchKeyCustomers(sku) as any);
+      dispatch(fetchKeySuppliers(sku) as any);
+    }
+  };
 
   return (
     <div className="inventory-table-shell">
@@ -216,17 +238,18 @@ export function InventoryTable() {
                 <AnimatePresence>
                   {filteredItems.length > 0 ? (
                     filteredItems.map((row: any) => {
-                  const isOpen = expandedRow === row.sku;
-                  const keyLevel = String(row.keyness ?? "").toUpperCase();
-                  const sku = String(row?.sku ?? "-");
-                  const description = String(row?.description ?? "-");
-                  const sihQuantity = toNumber(row?.sih_quanity);
-                  const cowQuantity = toNumber(row?.cow_quantity);
-                  const ppoQuantity = toNumber(row?.ppo_quanity);
-                  const psoQuantity = toNumber(row?.pso_quanity);
-                  const meanAgeInDays = toNumber(row?.mean_age_in_days);
-                  const skusGt60Days = toNumber(row?.skus_gt_60_days);
-                  const skusGt90Days = toNumber(row?.skus_gt_90_days);
+                  // Use .value for all fields that are objects
+                  const isOpen = expandedRow === (row.sku?.value ?? row.sku);
+                  const keyLevel = String(row.keyness?.value ?? row.keyness ?? "").toUpperCase();
+                  const sku = String(row.sku?.value ?? row.sku ?? "-");
+                  const description = String(row.description?.value ?? row.description ?? "-");
+                  const sihQuantity = toNumber(row.sih_quanity?.value ?? row.sih_quanity);
+                  const cowQuantity = toNumber(row.cow_quantity?.value ?? row.cow_quantity);
+                  const ppoQuantity = toNumber(row.ppo_quanity?.value ?? row.ppo_quanity);
+                  const psoQuantity = toNumber(row.pso_quanity?.value ?? row.pso_quanity);
+                  const meanAgeInDays = toNumber(row.mean_age_in_days?.value ?? row.mean_age_in_days);
+                  const skusGt60Days = toNumber(row.skus_gt_60_days?.value ?? row.skus_gt_60_days);
+                  const skusGt90Days = toNumber(row.skus_gt_90_days?.value ?? row.skus_gt_90_days);
                   const keyBadgeClass =
                     keyLevel === "H"
                       ? "border-emerald-200 bg-emerald-50 text-emerald-700"
@@ -237,11 +260,11 @@ export function InventoryTable() {
                           : "border-slate-200 bg-slate-50 text-slate-700";
 
                   return (
-                    <React.Fragment key={row.sku}>
+                    <React.Fragment key={typeof row.sku === 'object' && row.sku !== null ? row.sku.value : row.sku}>
                       {/* MAIN ROW */}
                       <tr
                         className="inventory-table-row"
-                        onClick={() => setExpandedRow(isOpen ? null : sku)}
+                        onClick={() => handleExpandRow(sku)}
                       >
                         <td className="px-2 text-slate-500">
                           {isOpen ? (
@@ -252,40 +275,40 @@ export function InventoryTable() {
                         </td>
 
                         <td className="inventory-table-cell-sku">
-                          {sku}
+                          {sku === null || sku === undefined || sku === "" ? "-" : sku}
                         </td>
 
                         <td className="inventory-table-cell-description">
-                          {description}
+                          {description === null || description === undefined || description === "" ? "-" : description}
                         </td>
 
                         <td className="px-2.5 py-1.5">
                           <span
                             className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${keyBadgeClass}`}
                           >
-                            {keyLevel || "-"}
+                            {keyLevel === null || keyLevel === undefined || keyLevel === "" ? "-" : keyLevel}
                           </span>
                         </td>
 
                         <td className="inventory-table-cell-value">
-                          {sihQuantity}
+                          {toDisplayValue(row.sih_quanity?.value ?? row.sih_quanity)}
                         </td>
                         <td className="inventory-table-cell-value">
-                          {toDisplayValue(row?.cow_quantity)}
+                          {toDisplayValue(row.cow_quantity?.value ?? row.cow_quantity)}
                         </td>
                         {/* <td className="inventory-table-cell-value">
                           {toDisplayValue(row?.ppo_quanity)}
                         </td> */}
                         <td className="inventory-table-cell-value">
-                          {toDisplayValue(row?.pso_quanity)}
+                          {toDisplayValue(row.pso_quanity?.value ?? row.pso_quanity)}
                         </td>
 
                         <td className="inventory-table-cell-net">
-                          {toDisplayValue(row?.net_inventory_quantity)}
+                          {toDisplayValue(row.net_inventory_quantity?.value ?? row.net_inventory_quantity)}
                         </td>
 
                         <td className="inventory-table-cell-value">
-                          {meanAgeInDays}
+                          {toDisplayValue(row.mean_age_in_days?.value ?? row.mean_age_in_days)}
                         </td>
 
                         {/* <td className="inventory-table-cell-value">
@@ -353,208 +376,246 @@ export function InventoryTable() {
                                 transition={{ duration: 0.35, delay: 0.05, ease: "easeOut" }}
                               >
                             
-                              <div className="inventory-expansion-card">
-                                <h3 className="inventory-expansion-title">
-                                  <BarChart3 size={14} />
-                                  STOCK BREAKDOWN
-                                </h3>
-
-                                <div className="inventory-expansion-data-grid">
-                                  {[
-                                    { label: "WH UNITS", value: 640 },
-                                    {
-                                      label: "PSO UNITS",
-                                      value: psoQuantity,
-                                    },
-                                    { label: "SIH", value: sihQuantity },
-                                    {
-                                      label: "COW",
-                                      value: cowQuantity,
-                                    },
-                                    {
-                                      label: "PO PIPELINE",
-                                      value: ppoQuantity,
-                                    },
-                                    {
-                                      label: "STOCK AGE",
-                                      value: `${meanAgeInDays}d`,
-                                    },
-                                  ].map((item, i) => (
-                                    <div key={i}>
-                                      <p className="inventory-expansion-kpi-label">
-                                        {item.label}
-                                      </p>
-                                      <p className="inventory-expansion-kpi-value">
-                                        {item.value}
-                                      </p>
-                                    </div>
-                                  ))}
-                                </div>
-
-                                {/* bottom meta */}
-                                <div className="inventory-expansion-meta">
-                                  <span className="inline-flex items-center gap-1">
-                                    <BarChart3 size={12} />
-                                    Sourceability{" "}
-                                    <b className="text-green-600">92</b>
-                                  </span>
-                                  <span className="inline-flex items-center gap-1">
-                                    <DollarSign size={12} />
-                                    Wt. Avg Cost{" "}
-                                    <b className="text-slate-700">$118.50</b>
-                                  </span>
-                                </div>
-                              </div>
+                              
 
                            
                               <div className="inventory-expansion-split">
                                 {/* COST */}
                                 <div className="inventory-expansion-card">
-                                  <h3 className="inventory-expansion-title">
-                                    <DollarSign size={14} />$ COST DISTRIBUTION
-                                  </h3>
-
+                                  <div className="flex items-center justify-between">
+                                    <h3 className="inventory-expansion-title">
+                                      $ COST DISTRIBUTION
+                                    </h3>
+                                    {(!costLoading && (!costData || costData.length === 0)) && (
+                                      <button
+                                        type="button"
+                                        className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 transition hover:bg-slate-100 ml-2"
+                                        onClick={() => dispatch(fetchCostDistribution(sku) as any)}
+                                      >
+                                        <RefreshCw className="h-3 w-3" />
+                                        Refresh
+                                      </button>
+                                    )}
+                                  </div>
                                   <div className="inventory-expansion-simple-list">
-                                    <div className="inventory-expansion-list-row">
-                                      <span className="text-slate-500">
-                                        300 units
-                                      </span>
-                                      <span className="font-medium">
-                                        $116.00
-                                      </span>
-                                    </div>
-                                    <div className="inventory-expansion-list-row">
-                                      <span className="text-slate-500">
-                                        200 units
-                                      </span>
-                                      <span className="font-medium">
-                                        $120.00
-                                      </span>
-                                    </div>
-                                    <div className="inventory-expansion-list-row">
-                                      <span className="text-slate-500">
-                                        140 units
-                                      </span>
-                                      <span className="font-medium">
-                                        $122.00
-                                      </span>
-                                    </div>
+                                    {costLoading ? (
+                                      <div className="inventory-expansion-list-row">
+                                        <span className="text-slate-500">Loading...</span>
+                                      </div>
+                                    ) : costError ? (
+                                      <div className="inventory-expansion-list-row">
+                                        <span className="text-red-500">{costError}</span>
+                                      </div>
+                                    ) : costData && costData.length > 0 ? (
+                                      costData.map((item, idx) => {
+                                        // Support both {value, title} and primitive number
+                                        let units = '-';
+                                        if (item.units !== undefined && item.units !== null) {
+                                          const u = item.units;
+                                          if (u !== null && typeof u === 'object' && 'value' in u) {
+                                            units = u.value != null ? String(u.value) : '-';
+                                          } else if (typeof u === 'number' || typeof u === 'string') {
+                                            units = String(u);
+                                          }
+                                        }
+                                        let unitCost = '-';
+                                        if (item.unit_cost !== undefined && item.unit_cost !== null) {
+                                          const uc = item.unit_cost;
+                                          if (uc !== null && typeof uc === 'object' && 'value' in uc) {
+                                            unitCost = uc.value != null ? String(uc.value) : '-';
+                                          } else if (typeof uc === 'number' || typeof uc === 'string') {
+                                            unitCost = String(uc);
+                                          }
+                                        }
+                                        const key = `${units}-${unitCost}-${idx}`;
+                                        return (
+                                          <div className="inventory-expansion-list-row" key={key}> 
+                                            <span className="text-slate-500">{units} units</span>
+                                            <span className="font-medium">${unitCost}</span>
+                                          </div>
+                                        );
+                                      })
+                                    ) : (
+                                      <div className="inventory-expansion-list-row flex flex-col items-center justify-center gap-2 py-4">
+                                        <span className="text-slate-500">No data</span>
+                                        <button
+                                          type="button"
+                                          className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 transition hover:bg-slate-100"
+                                          onClick={() => dispatch(fetchCostDistribution(sku) as any)}
+                                        >
+                                          <RefreshCw className="h-3 w-3" />
+                                          Refresh
+                                        </button>
+                                      </div>
+                                    )}
                                   </div>
                                 </div>
 
-                                {/* TO COVER */}
-                                <div className="inventory-expansion-card">
+                               
+
+                              <div className="inventory-expansion-card">
+                                <div className="flex items-center justify-between">
                                   <h3 className="inventory-expansion-title">
-                                    <BarChart3 size={14} />
-                                    TO COVER
+                                    <Warehouse size={14} />
+                                    WAREHOUSE BREAKDOWN
                                   </h3>
-
-                                  <table className="inventory-expansion-table">
-                                    <thead className="inventory-expansion-table-head">
-                                      <tr>
-                                        <th className="text-left">WH</th>
-                                        <th className="text-left">Bucket</th>
-                                        <th className="text-right">PSO</th>
-                                        <th className="text-right">SiH</th>
-                                        <th className="text-right">COW</th>
-                                        <th className="text-right text-red-500">
-                                          To Cover
-                                        </th>
-                                      </tr>
-                                    </thead>
-
-                                    <tbody>
-                                      <tr className="inventory-expansion-table-row">
-                                        <td>Jebel Ali</td>
-                                        <td>
-                                          <span className="inventory-expansion-chip-danger">
-                                            0–30 days
-                                          </span>
-                                        </td>
-                                        <td className="text-right">
-                                          {psoQuantity}
-                                        </td>
-                                        <td className="text-right">
-                                          {sihQuantity}
-                                        </td>
-                                        <td className="text-right">
-                                          {cowQuantity}
-                                        </td>
-                                        <td className="text-right font-semibold text-red-600">
-                                          250
-                                        </td>
-                                      </tr>
-                                    </tbody>
-                                  </table>
+                                  {(!warehouseLoading && (!warehouseData || warehouseData.length === 0)) && (
+                                    <button
+                                      type="button"
+                                      className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 transition hover:bg-slate-100 ml-2"
+                                      onClick={() => dispatch(fetchWarehouseBreakdown(sku) as any)}
+                                    >
+                                      <RefreshCw className="h-3 w-3" />
+                                      Refresh
+                                    </button>
+                                  )}
+                                </div>
+                                <div className="inventory-expansion-table-wrap">
+                                  {warehouseLoading ? (
+                                    <div className="inventory-expansion-list-row">
+                                      <span className="text-slate-500">Loading...</span>
+                                    </div>
+                                  ) : warehouseError ? (
+                                    <div className="inventory-expansion-list-row">
+                                      <span className="text-red-500">{warehouseError}</span>
+                                    </div>
+                                  ) : warehouseData && warehouseData.length > 0 ? (
+                                    (() => {
+                                      const preferredOrder = ["warehouse", "sih", "avg_days"];
+                                      const allKeys = Array.from(
+                                        new Set([
+                                          ...preferredOrder,
+                                          ...Object.keys(warehouseData[0] || {})
+                                        ])
+                                      );
+                                      return (
+                                        <table className="inventory-expansion-table">
+                                          <thead className="inventory-expansion-table-head">
+                                            <tr>
+                                              {allKeys.map((key) =>
+                                                warehouseData[0][key] ? (
+                                                  <th key={key} className={key === 'warehouse' ? 'text-left' : 'text-right'}>
+                                                    {warehouseData[0][key]?.title || key}
+                                                  </th>
+                                                ) : null
+                                              )}
+                                            </tr>
+                                          </thead>
+                                          <tbody>
+                                            {warehouseData.map((row, idx) => {
+                                  
+                                              const rowKey = row.warehouse && typeof row.warehouse === 'object' ? row.warehouse.value : row.warehouse || idx;
+                                              return (
+                                                <tr className="inventory-expansion-table-row" key={`warehouse-row-${rowKey}`}> 
+                                                  {allKeys.map((key) => {
+                                                    let value = row[key];
+                                                    let displayValue: string | number = '-';
+                                                    if (value !== undefined && value !== null) {
+                                                      if (typeof value === 'object' && 'value' in value) {
+                                                        displayValue = value.value ?? '-';
+                                                      } else if (typeof value === 'string' || typeof value === 'number') {
+                                                        displayValue = value;
+                                                      }
+                                                    }
+                                                    return row[key] ? (
+                                                      <td key={key} className={key === 'warehouse' ? 'text-left' : 'text-right'}>
+                                                        {displayValue}
+                                                      </td>
+                                                    ) : null;
+                                                  })}
+                                                </tr>
+                                              );
+                                            })}
+                                          </tbody>
+                                        </table>
+                                      );
+                                    })()
+                                  ) : (
+                                    <div className="inventory-expansion-list-row flex flex-col items-center justify-center gap-2 py-4">
+                                      <span className="text-slate-500">No data</span>
+                                      <button
+                                        type="button"
+                                        className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 transition hover:bg-slate-100"
+                                        onClick={() => dispatch(fetchWarehouseBreakdown(sku) as any)}
+                                      >
+                                        <RefreshCw className="h-3 w-3" />
+                                        Refresh
+                                      </button>
+                                    </div>
+                                  )}
                                 </div>
                               </div>
 
-                           
-                              <div className="inventory-expansion-card">
-                                <h3 className="inventory-expansion-title">
-                                  <Warehouse size={14} />
-                                  WAREHOUSE BREAKDOWN
-                                </h3>
-
-                                <table className="inventory-expansion-table">
-                                  <thead className="inventory-expansion-table-head">
-                                    <tr>
-                                      <th className="text-left">Warehouse</th>
-                                      <th className="text-right">SiH</th>
-                                      <th className="text-right">COW</th>
-                                      <th className="text-right">Avg Days</th>
-                                      <th className="text-right">PSO</th>
-                                    </tr>
-                                  </thead>
-
-                                  <tbody>
-                                    <tr className="inventory-expansion-table-row">
-                                      <td>Dubai Main</td>
-                                      <td className="text-right">
-                                        {sihQuantity}
-                                      </td>
-                                      <td className="text-right">
-                                        {cowQuantity}
-                                      </td>
-                                      <td className="text-right">
-                                        {meanAgeInDays}d
-                                      </td>
-                                      <td className="text-right">
-                                        {psoQuantity}
-                                      </td>
-                                    </tr>
-                                  </tbody>
-                                </table>
                               </div>
 
+                           
+
                              
-                              <div className="inventory-expansion-split">
-                                {/* SUPPLIER */}
+                           
+
+                                {/* SUPPLIERS */}
                                 <div className="inventory-expansion-card">
                                   <h3 className="inventory-expansion-title">
                                     <Truck size={14} />
-                                    SUPPLIER — LVMH DISTRIBUTION
+                                    KEY SUPPLIERS
                                   </h3>
-
-                                  <div className="inventory-expansion-simple-list">
-                                    <div className="inventory-expansion-list-row">
-                                      <span>Reliability</span>
-                                      <span className="text-green-600 font-medium">
-                                        high
-                                      </span>
-                                    </div>
-                                    <div className="inventory-expansion-list-row">
-                                      <span>Shipment Time</span>
-                                      <span>18d</span>
-                                    </div>
-                                    <div className="inventory-expansion-list-row">
-                                      <span>Materialization</span>
-                                      <span>94%</span>
-                                    </div>
-                                    <div className="inventory-expansion-list-row">
-                                      <span>Last Cost</span>
-                                      <span>$142.00</span>
-                                    </div>
+                                  <div className="inventory-expansion-table-wrap">
+                                    {keySuppliersLoading ? (
+                                      <div className="inventory-expansion-list-row">
+                                        <span className="text-slate-500">Loading...</span>
+                                      </div>
+                                    ) : keySuppliersError ? (
+                                      <div className="inventory-expansion-list-row">
+                                        <span className="text-red-500">{keySuppliersError}</span>
+                                      </div>
+                                    ) : keySuppliersData && keySuppliersData.length > 0 ? (
+                                      (() => {
+                                        const first = keySuppliersData[0];
+                                        const headers = Object.keys(first).map((key) => {
+                                          const val = first[key];
+                                          return typeof val === 'object' && val !== null && val.title ? val.title : key;
+                                        });
+                                        const keys = Object.keys(first);
+                                        return (
+                                          <table className="inventory-expansion-table">
+                                            <thead className="inventory-expansion-table-head">
+                                              <tr>
+                                                {headers.map((header, idx) => (
+                                                  <th key={header + idx} className={idx === 0 ? 'text-left' : 'text-right'}>{header}</th>
+                                                ))}
+                                              </tr>
+                                            </thead>
+                                            <tbody>
+                                              {keySuppliersData.map((supplier, idx) => (
+                                                <tr key={`supplier-row-${idx}`} className="inventory-expansion-table-row">
+                                                  {keys.map((key, kidx) => {
+                                                    let value = supplier[key];
+                                                    if (typeof value === 'object' && value !== null) value = value.value;
+                                                    return (
+                                                      <td key={key + kidx} className={kidx === 0 ? 'text-left' : 'text-right'}>
+                                                        {value !== undefined && value !== null && value !== '' ? value : "-"}
+                                                      </td>
+                                                    );
+                                                  })}
+                                                </tr>
+                                              ))}
+                                            </tbody>
+                                          </table>
+                                        );
+                                      })()
+                                    ) : (
+                                      <div className="inventory-expansion-list-row flex flex-col items-center justify-center gap-2 py-4">
+                                        <span className="text-slate-500">No data</span>
+                                        <button
+                                          type="button"
+                                          className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 transition hover:bg-slate-100"
+                                          onClick={() => dispatch(fetchKeySuppliers(sku) as any)}
+                                        >
+                                          <RefreshCw className="h-3 w-3" />
+                                          Refresh
+                                        </button>
+                                      </div>
+                                    )}
                                   </div>
                                 </div>
 
@@ -562,31 +623,77 @@ export function InventoryTable() {
                                 <div className="inventory-expansion-card">
                                   <h3 className="inventory-expansion-title">
                                     <Users size={14} />
-                                    KEY CUSTOMERS — CD-SAU-30
+                                    KEY CUSTOMERS
                                   </h3>
-
-                                  <div className="inventory-expansion-simple-list">
-                                    <div className="inventory-expansion-list-row">
-                                      <span>Duty Free DXB</span>
-                                      <span className="text-green-600">
-                                        $280,000
-                                      </span>
-                                    </div>
-                                    <div className="inventory-expansion-list-row">
-                                      <span>Rivoli Group</span>
-                                      <span className="text-green-600">
-                                        $174,000
-                                      </span>
-                                    </div>
-                                    <div className="inventory-expansion-list-row">
-                                      <span>Al Shaya Perfumes</span>
-                                      <span className="text-green-600">
-                                        $110,000
-                                      </span>
-                                    </div>
+                                  <div className="inventory-expansion-table-wrap">
+                                    {keyCustomersLoading ? (
+                                      <div className="inventory-expansion-list-row">
+                                        <span className="text-slate-500">Loading...</span>
+                                      </div>
+                                    ) : keyCustomersError ? (
+                                      <div className="inventory-expansion-list-row">
+                                        <span className="text-red-500">{keyCustomersError}</span>
+                                      </div>
+                                    ) : keyCustomersData && keyCustomersData.length > 0 ? (
+                                      (() => {
+                                        // Dynamically get headers from the first item
+                                        const first = keyCustomersData[0];
+                                        const headers = Object.keys(first).map((key) => {
+                                          const val = first[key];
+                                          return typeof val === 'object' && val !== null && val.title ? val.title : key;
+                                        });
+                                        const keys = Object.keys(first);
+                                        // Alignment: first column left, rest right
+                                        return (
+                                          <table className="inventory-expansion-table">
+                                            <thead className="inventory-expansion-table-head">
+                                              <tr>
+                                                {headers.map((header, idx) => (
+                                                  <th key={header + idx} className={idx === 0 ? 'text-left' : 'text-right'}>{header}</th>
+                                                ))}
+                                              </tr>
+                                            </thead>
+                                            <tbody>
+                                              {keyCustomersData.map((customer, idx) => {
+                                                // Use customer_code as key if possible
+                                                let code = customer.customer_code;
+                                                const c = code;
+                                                if (c !== null && typeof c === 'object' && 'value' in c) {
+                                                  code = c.value != null ? c.value : '-';
+                                                }
+                                                return (
+                                                  <tr key={`customer-row-${code || idx}`} className="inventory-expansion-table-row">
+                                                    {keys.map((key, kidx) => {
+                                                      let value = customer[key];
+                                                      if (typeof value === 'object' && value !== null) value = value.value;
+                                                      return (
+                                                        <td key={key + kidx} className={kidx === 0 ? 'text-left' : 'text-right'}>
+                                                          {value !== undefined && value !== null ? value : "-"}
+                                                        </td>
+                                                      );
+                                                    })}
+                                                  </tr>
+                                                );
+                                              })}
+                                            </tbody>
+                                          </table>
+                                        );
+                                      })()
+                                    ) : (
+                                      <div className="inventory-expansion-list-row flex flex-col items-center justify-center gap-2 py-4">
+                                        <span className="text-slate-500">No data</span>
+                                        <button
+                                          type="button"
+                                          className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 transition hover:bg-slate-100"
+                                          onClick={() => dispatch(fetchKeyCustomers(sku) as any)}
+                                        >
+                                          <RefreshCw className="h-3 w-3" />
+                                          Refresh
+                                        </button>
+                                      </div>
+                                    )}
                                   </div>
                                 </div>
-                              </div>
                               </motion.div>
                             </td>
                           </motion.tr>

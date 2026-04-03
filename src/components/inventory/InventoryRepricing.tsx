@@ -8,6 +8,7 @@ import {
   DollarSign,
   RefreshCw,
   Sparkles,
+  Lightbulb,
   Zap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -38,33 +39,8 @@ const DUMMY_SKU_DATA = [
     stock: 560,
     ageDays: 88,
     category: "Eau de Parfum",
-  },
-
-  // ✅ New SKUs
-  {
-    sku: "DIOR SAUVAGE EDP 100ML",
-    currentPrice: 95,
-    costPrice: 50,
-    stock: 670,
-    ageDays: 110,
-    category: "Eau de Parfum",
-  },
-  {
-    sku: "VERSACE EROS EDT 100ML",
-    currentPrice: 88,
-    costPrice: 44,
-    stock: 920,
-    ageDays: 97,
-    category: "Eau de Toilette",
-  },
-  {
-    sku: "YSL BLACK OPIUM EDP 90ML",
-    currentPrice: 102,
-    costPrice: 55,
-    stock: 480,
-    ageDays: 120,
-    category: "Eau de Parfum",
-  },
+  }
+  
 ];
 
 const InventoryRepricing = () => {
@@ -266,7 +242,7 @@ const InventoryRepricing = () => {
           {repricingComplete && (
             <div className="mt-6 p-4 bg-primary/10 border border-primary/20 rounded-lg">
               <div className="flex items-start gap-3">
-                <Sparkles className="w-5 h-5 text-primary mt-0.5" />
+                <Lightbulb className="w-5 h-5 text-primary mt-0.5" />
                 <div>
                   <h3 className="font-semibold text-sm mb-1">StratSync Recommendation</h3>
                   <p className="text-sm text-muted-foreground">

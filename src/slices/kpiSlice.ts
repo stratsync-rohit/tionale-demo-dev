@@ -3,13 +3,15 @@ import api from "../api/api";
 
 export const fetchKPIs = createAsyncThunk("kpi/fetchKPIs", async () => {
   const response = await api.get("/inventory/");
+  // The API returns an object with keys like total_inventory_quantity: { value, title }
+  // We'll keep the structure as-is for the reducer/UI to use value and title
   return response.data.data.data[0];
 });
 
 const initialState = {
   loading: false,
   error: null,
-  kpis: null,
+  kpis: null, // Will be an object with keys: { value, title }
 };
 
 const kpiSlice = createSlice({

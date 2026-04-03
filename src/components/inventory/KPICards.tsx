@@ -14,9 +14,7 @@ import { fetchKPIs } from "../../slices/kpiSlice";
 
 export function KPICards() {
   const dispatch = useDispatch<AppDispatch>();
-  const { kpis, loading, error } = useSelector(
-    (state: RootState) => state.kpi
-  );
+  const { kpis, loading, error } = useSelector((state: RootState) => state.kpi);
 
   useEffect(() => {
     dispatch(fetchKPIs());
@@ -24,42 +22,36 @@ export function KPICards() {
 
   const cards = [
     {
-      title: "Total Inventory",
       field: "total_inventory_quantity",
       valueField: "total_inventory_value",
       icon: Package,
       color: "text-primary",
     },
     {
-      title: "Stock in Hand",
       field: "total_stock_in_hand_quantity",
       valueField: "total_stock_in_hand_value",
       icon: BoxSelect,
       color: "text-success",
     },
     {
-      title: "Consignments",
       field: "cow_quantity",
       valueField: "cow_value",
       icon: Truck,
       color: "text-warning",
     },
     {
-      title: "Pending Sales",
       field: "total_pending_sale_order_quantity",
       valueField: "total_pending_sale_order_value",
       icon: ShoppingCart,
       color: "text-destructive",
     },
     {
-      title: "Pending Purchase",
       field: "total_pending_purchase_order_quantity",
       valueField: "total_pending_purchase_order_value",
       icon: ClipboardList,
       color: "text-primary",
     },
     {
-      title: "Net Inventory",
       field: "total_net_inventory_quantity",
       valueField: "total_net_inventory_value",
       icon: BarChart3,
@@ -72,33 +64,35 @@ export function KPICards() {
   if (loading) {
     return (
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
-        {cards.map((card) => (
-          <div
-            key={card.title}
-            className="rounded-lg border bg-card p-3 shadow-sm"
-          >
-            <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] sm:text-xs text-muted-foreground font-medium">
-                {card.title}
-              </span>
-              <card.icon className={`w-4 h-4 ${card.color} opacity-40`} />
+        {cards.map((card) => {
+          const valueObj = kpis?.[card.field] || { value: 0, title: "" };
+          const subValueObj = kpis?.[card.valueField] || {
+            value: 0,
+            title: "",
+          };
+          return (
+            <div
+              key={valueObj.title || card.field}
+              className="rounded-lg border bg-card p-3 shadow-sm"
+            >
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-[10px] sm:text-xs text-muted-foreground font-medium">
+                  {valueObj.title}
+                </span>
+                <card.icon className={`w-4 h-4 ${card.color} opacity-40`} />
+              </div>
+              <div className="flex items-center justify-center py-2">
+                <Loader2 className="h-4 w-4 animate-spin text-primary" />
+              </div>
             </div>
-
-            <div className="flex items-center justify-center py-2">
-              <Loader2 className="h-4 w-4 animate-spin text-primary" />
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     );
   }
 
   if (error) {
-    return (
-      <div className="text-xs text-destructive">
-        Error: {error}
-      </div>
-    );
+    return <div className="text-xs text-destructive">Error: {error}</div>;
   }
 
   if (!kpis || Object.keys(kpis).length === 0) {
@@ -113,45 +107,35 @@ export function KPICards() {
 
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
-
       {cards.map((card) => {
-        const value = kpis[card.field] ?? 0;
-        const subValue = kpis[card.valueField] ?? 0;
-
+        const valueObj = kpis[card.field] ?? { value: 0, title: "" };
+        const subValueObj = kpis[card.valueField] ?? { value: 0, title: "" };
         return (
           <div
-            key={card.title}
+            key={valueObj.title || card.field}
             className="relative rounded-lg border bg-card p-3 shadow-sm hover:shadow-md transition"
           >
-
             {/* HEADER */}
             <div className="flex items-center justify-between mb-1">
               <span className="text-[10px] sm:text-xs text-muted-foreground font-medium">
-                {card.title}
+                {valueObj.title}
               </span>
-
-              <card.icon
-                className={`w-4 h-4 ${card.color} opacity-80`}
-              />
+              <card.icon className={`w-4 h-4 ${card.color} opacity-80`} />
             </div>
-
             {/* VALUE */}
             <div className="text-sm sm:text-base font-semibold text-foreground">
-              {Number(value).toLocaleString()}
+              {Number(valueObj.value).toLocaleString()}
             </div>
-
             {/* SUB VALUE */}
             <div className="text-[10px] sm:text-xs text-muted-foreground mt-0.5">
               ${" "}
-              {Number(subValue).toLocaleString(undefined, {
+              {Number(subValueObj.value).toLocaleString(undefined, {
                 maximumFractionDigits: 2,
               })}
             </div>
-
           </div>
         );
       })}
-
     </div>
   );
 }
