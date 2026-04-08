@@ -309,13 +309,31 @@
     @apply rounded-lg border border-border p-3 text-xs;
   }
 
+ 
   .customer-report-keysku-wrap {
-    @apply overflow-x-auto rounded-lg border border-border;
-  }
+  @apply overflow-hidden rounded-lg border border-border bg-white;
+}
 
-  .customer-report-keysku-table {
-    @apply min-w-[500px] w-full text-xs;
-  }
+.customer-report-keysku-table {
+  @apply w-full text-sm;
+}
+
+.customer-report-keysku-head {
+  @apply bg-muted/40 text-muted-foreground;
+}
+
+.customer-report-keysku-head th {
+  @apply text-left font-medium px-4 py-2;
+}
+
+.customer-report-keysku-table td {
+  @apply px-4 py-2 border-t border-border;
+}
+
+/* row hover */
+.customer-report-keysku-table tbody tr {
+  @apply hover:bg-muted/30 text-left transition;
+} 
 
   .customer-report-table-row {
     @apply border-t;

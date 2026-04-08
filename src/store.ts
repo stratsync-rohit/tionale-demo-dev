@@ -1,4 +1,5 @@
 
+
 import { configureStore } from "@reduxjs/toolkit";
 import kpiReducer from "./slices/kpiSlice";
 import inventoryReducer from "./slices/inventorySlice";
@@ -9,6 +10,9 @@ import warehouseBreakdownReducer from "./slices/warehouseBreakdownSlice";
 import keySuppliersReducer from "./slices/keySuppliersSlice";
 import keyCustomersReducer from "./slices/keyCustomersSlice";
 import customersReducer from "./slices/customersSlice";
+import keyBrandsReducer from "./slices/keyBrandsSlice";
+import keySkusReducer from "./slices/keySkusSlice";
+
 
 const store = configureStore({
   reducer: {
@@ -21,6 +25,8 @@ const store = configureStore({
     keySuppliers: keySuppliersReducer,
     keyCustomers: keyCustomersReducer,
     customers: customersReducer,
+    keyBrands: keyBrandsReducer,
+    keySkus: keySkusReducer
   },
 });
 

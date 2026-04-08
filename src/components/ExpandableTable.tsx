@@ -15,6 +15,7 @@ type ExpandableTableProps<T> = {
   columns: Column<T>[];
   getRowId: (item: T) => string;
   renderExpanded: (item: T) => React.ReactNode;
+  onRowExpand?: (item: T) => void;
 };
 
 /* ---------- COMPONENT ---------- */
@@ -24,6 +25,7 @@ function ExpandableTable<T>({
   columns,
   getRowId,
   renderExpanded,
+  onRowExpand,
 }: ExpandableTableProps<T>) {
   const [openRow, setOpenRow] = useState<string | null>(null);
   const [closingRow, setClosingRow] = useState<string | null>(null);
@@ -40,6 +42,11 @@ function ExpandableTable<T>({
       if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
       setOpenRow(id);
       setClosingRow(null);
+      // Call onRowExpand with the expanded item
+      if (onRowExpand) {
+        const expandedItem = data.find((item) => getRowId(item) === id);
+        if (expandedItem) onRowExpand(expandedItem);
+      }
     }
   };
 
