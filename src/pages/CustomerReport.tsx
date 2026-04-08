@@ -19,6 +19,12 @@ import { fetchKeyBrands } from "../slices/keyBrandsSlice";
 import { fetchKeySkus } from "../slices/keySkusSlice";
 
 const CustomerPage = () => {
+    // Handler to refresh key brands for the expanded customer
+    const handleRefreshKeyBrands = () => {
+      if (expandedCustomer) {
+        dispatch(fetchKeyBrands(expandedCustomer));
+      }
+    };
   const dispatch = useDispatch<AppDispatch>();
   const { data, loading, error } = useSelector(
     (state: RootState) => state.customers,
@@ -76,12 +82,10 @@ const CustomerPage = () => {
             className: "customer-report-col-right",
           },
         ]}
-        // ✅ toggle fix
         onRowExpand={(item: any) =>
           setExpandedCustomer((prev) => (prev === item.name ? null : item.name))
         }
-        // ⚠️ important (ExpandableTable me support hona chahiye)
-        expandedRowId={expandedCustomer}
+        // expandedRowId removed: handled internally by ExpandableTable
         renderExpanded={(item: any) => (
           <div className="customer-report-expand-wrap">
             {/* KEY BRANDS */}
@@ -92,7 +96,13 @@ const CustomerPage = () => {
               </h3>
 
               <div className="customer-report-brand-grid">
-                {keyBrandsState.loading && <div>Loading brands...</div>}
+                {keyBrandsState.loading && (
+                  <div className="customer-report-loader">
+                    <div className="spinner"></div>
+                    <p>Loading brands...</p>
+                  </div>
+                )}
+
                 {keyBrandsState.error && (
                   <div className="text-red-500">{keyBrandsState.error}</div>
                 )}
@@ -124,7 +134,26 @@ const CustomerPage = () => {
                         </p>
                       </div>
                     ))
-                  : !keyBrandsState.loading && <div>No key brands found.</div>}
+                  : (
+                      <div className="customer-report-empty">
+                        {keyBrandsState.loading ? (
+                          <div className="customer-report-loader">
+                            <div className="spinner"></div>
+                            <p>Loading brands...</p>
+                          </div>
+                        ) : (
+                          <>
+                            <p>No key brands found.</p>
+                            <button
+                              className="refresh-btn"
+                              onClick={handleRefreshKeyBrands}
+                            >
+                              Refresh
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    )}
               </div>
             </div>
 
@@ -179,7 +208,9 @@ const CustomerPage = () => {
               </h3>
               <div className="customer-report-keysku-wrap">
                 {keySkusState.loading && <div>Loading SKUs...</div>}
-                {keySkusState.error && <div className="text-red-500">{keySkusState.error}</div>}
+                {keySkusState.error && (
+                  <div className="text-red-500">{keySkusState.error}</div>
+                )}
                 <table className="customer-report-keysku-table">
                   <thead className="customer-report-keysku-head">
                     <tr>
@@ -191,19 +222,28 @@ const CustomerPage = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {Array.isArray(keySkusState.data) && keySkusState.data.length > 0 ? (
-                      keySkusState.data.map((sku, idx) => (
-                        <tr key={sku.sku.value + idx}>
-                          <td>{sku.sku.value}</td>
-                          <td>{sku.description.value}</td>
-                          <td className="text-right">{sku.ordered_quantity_last_3_months.value}</td>
-                          <td className="text-right">{sku.ordered_quantity_last_6_months.value}</td>
-                          <td className="text-right">{sku.pending_ordered_quantity.value}</td>
-                        </tr>
-                      ))
-                    ) : (
-                      !keySkusState.loading && <tr><td colSpan={5}>No SKUs found.</td></tr>
-                    )}
+                    {Array.isArray(keySkusState.data) &&
+                    keySkusState.data.length > 0
+                      ? keySkusState.data.map((sku, idx) => (
+                          <tr key={sku.sku.value + idx}>
+                            <td>{sku.sku.value}</td>
+                            <td>{sku.description.value}</td>
+                            <td className="text-right">
+                              {sku.ordered_quantity_last_3_months.value}
+                            </td>
+                            <td className="text-right">
+                              {sku.ordered_quantity_last_6_months.value}
+                            </td>
+                            <td className="text-right">
+                              {sku.pending_ordered_quantity.value}
+                            </td>
+                          </tr>
+                        ))
+                      : !keySkusState.loading && (
+                          <tr>
+                            <td colSpan={5}>No SKUs found.</td>
+                          </tr>
+                        )}
                   </tbody>
                 </table>
               </div>
