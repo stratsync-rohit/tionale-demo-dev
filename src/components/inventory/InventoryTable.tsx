@@ -64,6 +64,7 @@ export function InventoryTable() {
 
   const toDisplayValue = (value: unknown): string | number => {
     if (value === null || value === undefined || value === "") return "-";
+    if (typeof value === "object") return "-";
     return typeof value === "number" ? value : String(value);
   };
 
@@ -241,15 +242,15 @@ export function InventoryTable() {
                   // Use .value for all fields that are objects
                   const isOpen = expandedRow === (row.sku?.value ?? row.sku);
                   const keyLevel = String(row.keyness?.value ?? row.keyness ?? "").toUpperCase();
-                  const sku = String(row.sku?.value ?? row.sku ?? "-");
-                  const description = String(row.description?.value ?? row.description ?? "-");
-                  const sihQuantity = toNumber(row.sih_quanity?.value ?? row.sih_quanity);
-                  const cowQuantity = toNumber(row.cow_quantity?.value ?? row.cow_quantity);
-                  const ppoQuantity = toNumber(row.ppo_quanity?.value ?? row.ppo_quanity);
-                  const psoQuantity = toNumber(row.pso_quanity?.value ?? row.pso_quanity);
-                  const meanAgeInDays = toNumber(row.mean_age_in_days?.value ?? row.mean_age_in_days);
-                  const skusGt60Days = toNumber(row.skus_gt_60_days?.value ?? row.skus_gt_60_days);
-                  const skusGt90Days = toNumber(row.skus_gt_90_days?.value ?? row.skus_gt_90_days);
+                  const sku = toDisplayValue(row.sku?.value ?? row.sku);
+                  const description = toDisplayValue(row.description?.value ?? row.description);
+                  const sihQuantity = toDisplayValue(row.sih_quanity?.value ?? row.sih_quanity);
+                  const cowQuantity = toDisplayValue(row.cow_quantity?.value ?? row.cow_quantity);
+                  const ppoQuantity = toDisplayValue(row.ppo_quanity?.value ?? row.ppo_quanity);
+                  const psoQuantity = toDisplayValue(row.pso_quanity?.value ?? row.pso_quanity);
+                  const meanAgeInDays = toDisplayValue(row.mean_age_in_days?.value ?? row.mean_age_in_days);
+                  const skusGt60Days = toDisplayValue(row.skus_gt_60_days?.value ?? row.skus_gt_60_days);
+                  const skusGt90Days = toDisplayValue(row.skus_gt_90_days?.value ?? row.skus_gt_90_days);
                   const keyBadgeClass =
                     keyLevel === "H"
                       ? "border-emerald-200 bg-emerald-50 text-emerald-700"
@@ -274,12 +275,13 @@ export function InventoryTable() {
                           )}
                         </td>
 
+
                         <td className="inventory-table-cell-sku">
-                          {sku === null || sku === undefined || sku === "" ? "-" : sku}
+                          {sku}
                         </td>
 
                         <td className="inventory-table-cell-description">
-                          {description === null || description === undefined || description === "" ? "-" : description}
+                          {description}
                         </td>
 
                         <td className="px-2.5 py-1.5">
@@ -291,16 +293,16 @@ export function InventoryTable() {
                         </td>
 
                         <td className="inventory-table-cell-value">
-                          {toDisplayValue(row.sih_quanity?.value ?? row.sih_quanity)}
+                          {sihQuantity}
                         </td>
                         <td className="inventory-table-cell-value">
-                          {toDisplayValue(row.cow_quantity?.value ?? row.cow_quantity)}
+                          {cowQuantity}
                         </td>
                         {/* <td className="inventory-table-cell-value">
                           {toDisplayValue(row?.ppo_quanity)}
                         </td> */}
                         <td className="inventory-table-cell-value">
-                          {toDisplayValue(row.pso_quanity?.value ?? row.pso_quanity)}
+                          {psoQuantity}
                         </td>
 
                         <td className="inventory-table-cell-net">
@@ -308,7 +310,7 @@ export function InventoryTable() {
                         </td>
 
                         <td className="inventory-table-cell-value">
-                          {toDisplayValue(row.mean_age_in_days?.value ?? row.mean_age_in_days)}
+                          {meanAgeInDays}
                         </td>
 
                         {/* <td className="inventory-table-cell-value">
@@ -414,7 +416,8 @@ export function InventoryTable() {
                                           const u = item.units;
                                           if (u !== null && typeof u === 'object' && 'value' in u) {
                                             units = u.value != null ? String(u.value) : '-';
-                                          } else if (typeof u === 'number' || typeof u === 'string') {
+                                          } 
+                                          else if (typeof u === 'number' || typeof u === 'string') {
                                             units = String(u);
                                           }
                                         }
@@ -591,9 +594,10 @@ export function InventoryTable() {
                                                   {keys.map((key, kidx) => {
                                                     let value = supplier[key];
                                                     if (typeof value === 'object' && value !== null) value = value.value;
+                                                    
                                                     return (
                                                       <td key={key + kidx} className={kidx === 0 ? 'text-left' : 'text-right'}>
-                                                        {value !== undefined && value !== null && value !== '' ? value : "-"}
+                                                        {value === null || value === undefined || value === '' ? '-' : value}
                                                       </td>
                                                     );
                                                   })}
@@ -666,9 +670,10 @@ export function InventoryTable() {
                                                     {keys.map((key, kidx) => {
                                                       let value = customer[key];
                                                       if (typeof value === 'object' && value !== null) value = value.value;
+                                                      // Show '-' for null, undefined, or empty string
                                                       return (
                                                         <td key={key + kidx} className={kidx === 0 ? 'text-left' : 'text-right'}>
-                                                          {value !== undefined && value !== null ? value : "-"}
+                                                          {value === null || value === undefined || value === '' ? '-' : value}
                                                         </td>
                                                       );
                                                     })}
