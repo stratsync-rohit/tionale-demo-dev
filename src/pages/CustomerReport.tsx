@@ -10,42 +10,22 @@ import {
   Users,
   Download,
 } from "lucide-react";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState, AppDispatch } from "../store";
+import { fetchCustomers } from "../slices/customersSlice";
 
 /* ---------------- DATA ---------------- */
 
-type Customer = {
-  id: string;
-  name: string;
-  key: string;
-  q3: string;
-  q6: string;
-  csat: number;
-  ship: number;
-  ytd: string;
-  pending: string;
-  price: string;
-  blocker: string;
-};
-
-const data: Customer[] = [
-  {
-    id: "1",
-    name: "Faces Beauty Stores",
-    key: "M",
-    q3: "1,800",
-    q6: "4,200",
-    csat: 85,
-    ship: 82,
-    ytd: "$390,000",
-    pending: "$48,200",
-    price: "+1.9%",
-    blocker: "",
-  },
-];
-
-/* ---------------- PAGE ---------------- */
-
+// type Customer is already defined in the slice
 const CustomerPage = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  const { data, loading, error } = useSelector((state: RootState) => state.customers);
+
+  useEffect(() => {
+    dispatch(fetchCustomers());
+  }, [dispatch]);
+
   return (
     <div className="customer-report-page">
 
@@ -64,78 +44,30 @@ const CustomerPage = () => {
 
       <div className="customer-report-wrap">
 
+        {loading && <div>Loading...</div>}
+        {error && <div className="text-red-500">{error}</div>}
+
         <ExpandableTable
           data={data}
           getRowId={(i) => i.id}
-
           columns={[
             { key: "name", label: "Customer" },
-
-            {
-              key: "key",
-              label: "Key",
-              render: (i) => (
-                <span className="customer-report-key-badge">
-                  {i.key}
-                </span>
-              ),
-            },
-
             { key: "q3", label: "3M", className: "customer-report-col-right" },
             { key: "q6", label: "6M", className: "customer-report-col-right" },
-
-            {
-              key: "csat",
-              label: "CSAT",
-              className: "customer-report-col-right",
-              render: (i) => (
-                <span className="customer-report-metric-positive">
-                  {i.csat}
-                </span>
-              ),
-            },
-
-            {
-              key: "ship",
-              label: "Ship",
-              className: "customer-report-col-right",
-              render: (i) => (
-                <span className="customer-report-metric-warning">
-                  {i.ship}
-                </span>
-              ),
-            },
-
             { key: "ytd", label: "YTD", className: "customer-report-col-right" },
             { key: "pending", label: "Pending", className: "customer-report-col-right" },
-
-            {
-              key: "price",
-              label: "Δ",
-              className: "customer-report-col-right",
-              render: (i) => (
-                <span className="customer-report-delta">
-                  {i.price}
-                </span>
-              ),
-            },
-
             { key: "blocker", label: "Block", className: "customer-report-col-right" },
           ]}
-
           /* 🔥 EXPANDED */
           renderExpanded={(item) => (
             <div className="customer-report-expand-wrap">
-
               {/* KEY BRANDS */}
               <div>
                 <h3 className="customer-report-section-title">
                   <Tags className="h-3.5 w-3.5" />
                   KEY BRANDS
                 </h3>
-
                 <div className="customer-report-brand-grid">
-
                   {["Hugo Boss", "Christian Dior", "Bulgari"].map((b) => (
                     <div key={b} className="customer-report-brand-card">
                       <h4 className="customer-report-brand-title">{b}</h4>
@@ -144,17 +76,14 @@ const CustomerPage = () => {
                       <p className="customer-report-brand-warning">Pending $24k</p>
                     </div>
                   ))}
-
                 </div>
               </div>
-
               {/* EXPIRING */}
               <div>
                 <h3 className="customer-report-section-title">
                   <AlertTriangle className="h-3.5 w-3.5" />
                   EXPIRING SO
                 </h3>
-
                 <div className="customer-report-expiring-wrap">
                   <table className="customer-report-expiring-table">
                     <thead className="customer-report-table-head">
@@ -167,11 +96,9 @@ const CustomerPage = () => {
                         <th className="customer-report-th-right">Bucket</th>
                       </tr>
                     </thead>
-
                     <tbody>
                       <tr className="customer-report-table-row">
                         <td className="customer-report-td-left">ORD-5515</td>
-                        <td className="customer-report-td-left">BV-AQA-30</td>
                         <td className="customer-report-td-left">Aqva</td>
                         <td className="customer-report-td-right">180</td>
                         <td className="customer-report-td-right">2026-02-28</td>

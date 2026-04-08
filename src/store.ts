@@ -8,6 +8,7 @@ import costDistributionReducer from "./slices/costDistributionSlice";
 import warehouseBreakdownReducer from "./slices/warehouseBreakdownSlice";
 import keySuppliersReducer from "./slices/keySuppliersSlice";
 import keyCustomersReducer from "./slices/keyCustomersSlice";
+import customersReducer from "./slices/customersSlice";
 
 const store = configureStore({
   reducer: {
@@ -19,6 +20,7 @@ const store = configureStore({
     warehouseBreakdown: warehouseBreakdownReducer,
     keySuppliers: keySuppliersReducer,
     keyCustomers: keyCustomersReducer,
+    customers: customersReducer,
   },
 });
 
