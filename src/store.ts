@@ -12,6 +12,7 @@ import keyCustomersReducer from "./slices/keyCustomersSlice";
 import customersReducer from "./slices/customersSlice";
 import keyBrandsReducer from "./slices/keyBrandsSlice";
 import keySkusReducer from "./slices/keySkusSlice";
+import supplierReducer from "./slices/supplierSlice";
 
 
 const store = configureStore({
@@ -26,7 +27,8 @@ const store = configureStore({
     keyCustomers: keyCustomersReducer,
     customers: customersReducer,
     keyBrands: keyBrandsReducer,
-    keySkus: keySkusReducer
+    keySkus: keySkusReducer,
+    suppliers: supplierReducer
   },
 });
 
