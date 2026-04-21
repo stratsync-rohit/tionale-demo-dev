@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Icons } from "../lib/icons";
 import api from "../api/api";
 import { useDispatch } from "react-redux";
 import { setSessionId, setUserProfile } from "../slices/authSlice";
@@ -8,6 +9,7 @@ const Login = ({ onLogin }: { onLogin: () => void }) => {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const dispatch = useDispatch();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -83,14 +85,25 @@ const Login = ({ onLogin }: { onLogin: () => void }) => {
             <label className="text-xs sm:text-[13px] font-semibold text-gray-700">
               Password
             </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              required
-              className="mt-1 w-full px-3 py-2.5 sm:py-3 border border-slate-200 rounded-lg text-sm sm:text-[15px] bg-slate-50 focus:border-slate-900 outline-none"
-            />
+            <div className="relative mt-1">
+              <input
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                required
+                className="w-full px-3 py-2.5 sm:py-3 border border-slate-200 rounded-lg text-sm sm:text-[15px] bg-slate-50 focus:border-slate-900 outline-none pr-10"
+              />
+              <button
+                type="button"
+                tabIndex={-1}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 focus:outline-none"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? <Icons.EyeOff size={20} /> : <Icons.Eye size={20} />}
+              </button>
+            </div>
           </div>
 
           {/* Error */}

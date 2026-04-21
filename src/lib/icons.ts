@@ -15,17 +15,33 @@ import {
   Tag,
   ChevronLeft,
   ChevronRight,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 
+// ✅ Individual exports (important)
 export {
   MoreHorizontal,
   ChevronDown,
   ChevronsLeft,
   ChevronsRight,
   Filter,
+  Search,
+  Plus,
+  Trash,
+  Edit,
+  BarChart3,
+  Package,
+  Users,
+  Truck,
+  Tag,
+  ChevronLeft,
   ChevronRight,
+  Eye,
+  EyeOff,
 };
 
+// ✅ Optional object export
 export const Icons = {
   MoreHorizontal,
   ChevronDown,
@@ -43,4 +59,6 @@ export const Icons = {
   Tag,
   ChevronLeft,
   ChevronRight,
+  Eye,
+  EyeOff,
 };
