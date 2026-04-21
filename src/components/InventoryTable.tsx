@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchInventory } from "../../slices/inventorySlice";
-import { fetchCostDistribution } from "../../slices/costDistributionSlice";
-import { fetchWarehouseBreakdown } from "../../slices/warehouseBreakdownSlice";
-import { fetchKeyCustomers } from "../../slices/keyCustomersSlice";
-import { fetchKeySuppliers } from "../../slices/keySuppliersSlice";
-import type { RootState } from "../../store";
+import { fetchInventory } from "../slices/inventorySlice";
+import { fetchCostDistribution } from "../slices/costDistributionSlice";
+import { fetchWarehouseBreakdown } from "../slices/warehouseBreakdownSlice";
+import { fetchKeyCustomers } from "../slices/keyCustomersSlice";
+import { fetchKeySuppliers } from "../slices/keySuppliersSlice";
+import type { RootState } from "../store";
 
 import {
   Filter,
@@ -15,7 +15,7 @@ import {
   ChevronsLeft,
   ChevronsRight,
   Icons,
-} from "../../lib/icons";
+} from "../lib/icons";
 
 import {
   BarChart3,
@@ -30,7 +30,7 @@ import {
   Loader2,
 } from "lucide-react";
 
-import type { Filters } from "../../types/filters";
+import type { Filters } from "../types/filters";
 
 export function InventoryTable() {
   const PAGE_SIZE = 10;

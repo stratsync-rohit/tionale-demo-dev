@@ -7,7 +7,7 @@ export type Column<T> = {
   key: string;
   label: string;
   render?: (item: T) => React.ReactNode;
-  className?: string; // 🔥 NEW (alignment control)
+  className?: string;
 };
 
 type ExpandableTableProps<T> = {
