@@ -26,7 +26,6 @@ const Login = ({ onLogin }: { onLogin: () => void }) => {
         localStorage.setItem("isLoggedIn", "true");
         dispatch(setSessionId(res.data.data.session_id));
         dispatch(setUserProfile(res.data.data));
-        setError("");
         onLogin();
       } else {
         setError("Invalid credentials");
@@ -39,35 +38,34 @@ const Login = ({ onLogin }: { onLogin: () => void }) => {
   };
 
   return (
-    <div className="flex min-h-screen font-sans">
+    <div className="flex min-h-screen flex-col md:flex-row font-sans">
       
-      {/* Left Section */}
-      <div className="w-1/2 bg-gradient-to-br from-[#e8f5f0] to-[#d0eee5] flex flex-col justify-center px-16 py-16">
-        <h1 className="text-[clamp(36px,4vw,56px)] font-extrabold text-slate-900 leading-tight mb-7 tracking-tight">
+      {/* LEFT */}
+      <div className="w-full md:w-1/2 bg-gradient-to-br from-[#e8f5f0] to-[#d0eee5] flex flex-col justify-center px-6 sm:px-10 md:px-16 py-10 md:py-16">
+        <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-slate-900 leading-tight mb-5 md:mb-7 tracking-tight">
           AI-Powered Revenue Intelligence Platform
         </h1>
 
-        <p className="text-[17px] text-slate-600 leading-7 max-w-[480px]">
+        <p className="text-sm sm:text-base text-slate-600 leading-6 md:leading-7 max-w-[480px]">
           Agentic revenue intelligence for the physical world. Built for revenue teams operating under
-          volatility, complexity, and time pressure. We turn fragmented workflows into predictive,
-          decision-making systems.
+          volatility, complexity, and time pressure.
         </p>
       </div>
 
-      {/* Right Section */}
-      <div className="w-1/2 bg-white flex items-center justify-center px-12 py-16">
+      {/* RIGHT */}
+      <div className="w-full md:w-1/2 bg-white flex items-center justify-center px-6 sm:px-10 md:px-12 py-10 md:py-16">
         <div className="w-full max-w-[400px]">
           
-          <h2 className="text-2xl font-bold text-slate-900 mb-2 tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-2">
             Welcome back
           </h2>
-          <p className="text-sm text-slate-500 mb-9">
+          <p className="text-xs sm:text-sm text-slate-500 mb-6 sm:mb-9">
             Sign in to your account to continue
           </p>
 
           {/* Email */}
-          <div className="mb-5">
-            <label className="block text-[13px] font-semibold text-gray-700 mb-1 tracking-wide">
+          <div className="mb-4 sm:mb-5">
+            <label className="block text-xs sm:text-[13px] font-semibold text-gray-700 mb-1">
               Email address
             </label>
             <input
@@ -76,13 +74,13 @@ const Login = ({ onLogin }: { onLogin: () => void }) => {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@example.com"
               required
-              className="w-full px-3.5 py-3 border-[1.5px] border-slate-200 rounded-[10px] text-[15px] text-slate-900 bg-slate-50 outline-none transition focus:border-slate-900"
+              className="w-full px-3 py-2.5 sm:py-3 border border-slate-200 rounded-lg text-sm sm:text-[15px] bg-slate-50 focus:border-slate-900 outline-none"
             />
           </div>
 
           {/* Password */}
-          <div className="mb-7">
-            <label className="text-[13px] font-semibold text-gray-700 tracking-wide">
+          <div className="mb-5 sm:mb-7">
+            <label className="text-xs sm:text-[13px] font-semibold text-gray-700">
               Password
             </label>
             <input
@@ -91,13 +89,13 @@ const Login = ({ onLogin }: { onLogin: () => void }) => {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
               required
-              className="mt-1 w-full px-3.5 py-3 border-[1.5px] border-slate-200 rounded-[10px] text-[15px] text-slate-900 bg-slate-50 outline-none transition focus:border-slate-900"
+              className="mt-1 w-full px-3 py-2.5 sm:py-3 border border-slate-200 rounded-lg text-sm sm:text-[15px] bg-slate-50 focus:border-slate-900 outline-none"
             />
           </div>
 
           {/* Error */}
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-600 rounded-lg px-3.5 py-2.5 text-[13px] mb-5">
+            <div className="bg-red-50 border border-red-200 text-red-600 rounded-lg px-3 py-2 text-xs sm:text-sm mb-4">
               {error}
             </div>
           )}
@@ -106,8 +104,8 @@ const Login = ({ onLogin }: { onLogin: () => void }) => {
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className={`w-full py-3 rounded-[10px] text-[15px] font-semibold text-white tracking-wide transition
-              ${loading ? "bg-slate-500 cursor-not-allowed" : "bg-slate-900 hover:bg-slate-800 cursor-pointer"}`}
+            className={`w-full py-2.5 sm:py-3 rounded-lg text-sm sm:text-[15px] font-semibold text-white transition
+              ${loading ? "bg-slate-500 cursor-not-allowed" : "bg-slate-900 hover:bg-slate-800"}`}
           >
             {loading ? "Signing in..." : "Sign in"}
           </button>
