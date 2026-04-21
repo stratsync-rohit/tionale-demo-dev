@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
+import api from '../api/api';
 
 export interface InventoryNeedItem {
   sku: string;
@@ -29,12 +29,7 @@ export const fetchItemsWithInventoryNeed = createAsyncThunk(
   'itemsWithInventoryNeed/fetch',
   async (_, { rejectWithValue }) => {
     try {
-      const response = await axios.get('https://dev-api.stratsync.ai/inventory/items_with_inventory_need', {
-        headers: {
-          'accept': 'application/json',
-          'x-token-stratsync': 'bc692627-a271-4d55-a8a8-02ffede5f708',
-        },
-      });
+      const response = await api.get('/inventory/items_with_inventory_need');
       const apiData = response.data.data;
       return {
         count: apiData.meta.sku_at_risk_count,

@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
+import api from '../api/api';
 
 interface BrandField {
   value: string | number | null;
@@ -37,12 +37,7 @@ export const fetchBrands = createAsyncThunk<BrandData[]>(
   'brands/fetchBrands',
   async (_, { rejectWithValue }) => {
     try {
-      const response = await axios.get('https://dev-api.stratsync.ai/brand/', {
-        headers: {
-          'accept': 'application/json',
-          'x-token-stratsync': 'bc692627-a271-4d55-a8a8-02ffede5f708',
-        },
-      });
+      const response = await api.get('/brand/');
       return response.data.data.data as BrandData[];
     } catch (error: any) {
       return rejectWithValue(error.message || 'Failed to fetch brands');

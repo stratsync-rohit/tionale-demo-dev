@@ -1,13 +1,8 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
+import api from '../api/api';
 
 export const fetchSuppliers = createAsyncThunk('suppliers/fetchSuppliers', async () => {
-  const response = await axios.get('https://dev-api.stratsync.ai/supplier/', {
-    headers: {
-      'accept': 'application/json',
-      'x-token-stratsync': 'bc692627-a271-4d55-a8a8-02ffede5f708',
-    },
-  });
+  const response = await api.get('/supplier/');
   return response.data.data.data;
 });
 

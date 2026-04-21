@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
+import api from '../api/api';
 
 interface BrandName {
   value: string;
@@ -29,15 +29,7 @@ export const fetchKeyBrands = createAsyncThunk(
   'keyBrands/fetchKeyBrands',
   async (customerId: string, { rejectWithValue }) => {
     try {
-      const response = await axios.get(
-        `https://dev-api.stratsync.ai/customer/${customerId}/key_brands`,
-        {
-          headers: {
-            'accept': 'application/json',
-            'x-token-stratsync': 'bc692627-a271-4d55-a8a8-02ffede5f708',
-          },
-        }
-      );
+      const response = await api.get(`/customer/${customerId}/key_brands`);
       return response.data.data.data;
     } catch (error: any) {
       return rejectWithValue(error.response?.data?.msg || 'API Error');
