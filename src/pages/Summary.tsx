@@ -186,7 +186,7 @@ const Summary = () => {
                     <th className="px-2.5 py-1.5 text-left font-medium w-[110px]">Order</th>
                     <th className="px-2.5 py-1.5 text-left font-medium w-[110px]">Customer</th>
                     <th className="px-2.5 py-1.5 text-left font-medium w-[140px]">SKU</th>
-                    <th className="px-2.5 py-1.5 text-right font-medium w-[70px]">Qty</th>
+                    <th className="px-2.5 py-1.5 text-left font-medium w-[70px]">Qty</th>
                     <th className="px-2.5 py-1.5 text-right font-medium w-[100px]">Expiry</th>
                     <th className="px-2.5 py-1.5 text-right font-medium w-[110px]">Bucket</th>
                   </tr>
@@ -237,7 +237,7 @@ const Summary = () => {
                             {row.sku?.value}
                           </td>
 
-                          <td className="px-2.5 py-1.5 text-right text-gray-800 bg-white tabular-nums">
+                          <td className="px-2.5 py-1.5 text-left text-gray-800 bg-white tabular-nums">
                             {row.quantity?.value}
                           </td>
 
