@@ -282,13 +282,13 @@ const SupplierPage = () => {
                       )}
                     </div>
                   </div>
-                  <div className="rounded-lg border p-3 text-xs">
+                  {/* <div className="rounded-lg border p-3 text-xs">
                     <h3 className="mb-1 flex items-center gap-1.5 font-semibold">
                       <PackageCheck className="h-3.5 w-3.5" />
                       CONFIRMED
                     </h3>
                     -
-                  </div>
+                  </div> */}
                 </div>
                 {/* HISTORY (dynamic) */}
                 <div>
