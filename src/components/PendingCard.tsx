@@ -1,70 +1,3 @@
-// import React from "react";
-// import { Package, AlertTriangle } from "lucide-react";
-
-// interface PendingCardProps {
-//   type: "SO" | "PO";
-//   loading: boolean;
-//   value: number | undefined;
-//   valueTitle?: string;
-//   count: number | undefined;
-//   countTitle?: string;
-// }
-
-// const PendingCard: React.FC<PendingCardProps> = ({
-//   type,
-//   loading,
-//   value,
-//   valueTitle,
-//   count,
-//   countTitle,
-// }) => {
-//   const icon =
-//     type === "SO" ? <Package size={14} /> : <AlertTriangle size={14} />;
-
-//   return (
-//     <div className="relative rounded-lg border bg-card px-3 py-2 shadow-sm hover:shadow-md transition flex flex-col gap-1.5">
-      
-//       {/* 🔴 Top Right Count Badge */}
-//       {count !== undefined && (
-//         <div className="absolute top-2 right-2 flex h-6 min-w-[24px] items-center justify-center rounded-full border bg-muted px-1.5 text-xs font-semibold text-foreground">
-//           {count}
-//         </div>
-//       )}
-
-//       {/* Title Row (icon + valueTitle) */}
-//       {valueTitle && (
-//         <div className="flex items-center gap-1.5 pr-6">
-//           <span className="flex h-5 w-5 items-center justify-center rounded bg-primary/10 text-primary text-[10px]">
-//             {icon}
-//           </span>
-//           <span className="text-[10px] sm:text-xs text-muted-foreground">
-//             {valueTitle}
-//           </span>
-//         </div>
-//       )}
-
-//       {/* Value */}
-//       <div className="leading-tight">
-//         <span className="text-xs sm:text-base font-semibold text-foreground">
-//           {loading
-//             ? "Loading..."
-//             : value !== undefined
-//             ? value.toLocaleString("en-US", {
-//                 style: "currency",
-//                 currency: "USD",
-//                 maximumFractionDigits: 2,
-//               })
-//             : "-"}
-//         </span>
-//       </div>
-
-      
-//     </div>
-//   );
-// };
-
-// export default PendingCard;
-
 import React from "react";
 import { Package, AlertTriangle } from "lucide-react";
 
@@ -84,33 +17,42 @@ const PendingCard: React.FC<PendingCardProps> = ({
   count,
 }) => {
   const icon =
-    type === "SO" ? <Package size={14} /> : <AlertTriangle size={14} />;
+    type === "SO" ? <Package /> : <AlertTriangle />;
 
   return (
-    <div className="relative rounded-xl border border-border/60 bg-card px-3 py-2.5 shadow-sm hover:shadow-md hover:border-border transition-all flex flex-col gap-2">
-      
-      {/* 🔘 Count Badge */}
-      {count !== undefined && (
-        <div className="absolute top-2 right-2 flex h-6 min-w-[26px] items-center justify-center rounded-full bg-muted text-xs font-semibold border">
-          {count}
-        </div>
-      )}
+    <div className="rounded-xl border border-border/60 bg-card px-4 py-3 shadow-sm hover:shadow-md hover:border-border transition-all flex flex-col gap-2">
 
-      {/* Header */}
+      {/* HEADER */}
       {valueTitle && (
-        <div className="flex items-center gap-2 pr-7">
-          <div className="flex h-6 w-6 items-center justify-center rounded-md bg-muted text-muted-foreground">
-            {icon}
+        <div className="flex items-center justify-between">
+
+          {/* LEFT */}
+          <div className="flex items-center gap-2">
+            <div className="flex items-center justify-center text-muted-foreground">
+              {React.cloneElement(icon as React.ReactElement, {
+                size: 14,
+                strokeWidth: 1.8,
+              })}
+            </div>
+
+            <span className="text-xs text-muted-foreground font-medium leading-tight">
+              {valueTitle}
+            </span>
           </div>
-          <span className="text-xs text-muted-foreground font-medium">
-            {valueTitle}
-          </span>
+
+          {/* RIGHT BADGE */}
+          {count !== undefined && (
+            <span className="inline-flex items-center justify-center min-w-[26px] h-6 px-2 rounded-full bg-muted text-[11px] font-semibold border text-foreground">
+              {count}
+            </span>
+          )}
+
         </div>
       )}
 
-      {/* Value */}
-      <div className="leading-tight">
-        <span className="text-base sm:text-lg font-semibold text-foreground tracking-tight">
+      {/* VALUE */}
+      <div className="leading-none">
+        <span className="text-[20px] font-semibold text-foreground tracking-tight">
           {loading
             ? "Loading..."
             : value !== undefined
@@ -122,6 +64,7 @@ const PendingCard: React.FC<PendingCardProps> = ({
             : "-"}
         </span>
       </div>
+
     </div>
   );
 };
