@@ -177,12 +177,12 @@ const SupplierPage = () => {
                           <tr>
                             <th className="px-2 py-2 text-left font-medium">Brand</th>
                             <th className="px-2 py-2 text-center font-medium">Reliability</th>
-                            <th className="px-2 py-2 text-center font-medium">Key Items</th>
+                            {/* <th className="px-2 py-2 text-center font-medium">Key Items</th> */}
                             <th className="px-2 py-2 text-right font-medium">PPO</th>
                             <th className="px-2 py-2 text-right font-medium">CPO</th>
                             <th className="px-2 py-2 text-right font-medium">COW</th>
                             <th className="px-2 py-2 text-right font-medium">Mat Score</th>
-                            <th className="px-2 py-2 text-right font-medium">Ship Time</th>
+                            {/* <th className="px-2 py-2 text-right font-medium">Ship Time</th> */}
                           </tr>
                         </thead>
                         <tbody>
@@ -190,12 +190,12 @@ const SupplierPage = () => {
                             <tr className="border-t" key={idx}>
                               <td className="px-2 py-2 text-left">{brand.brand_name?.value ?? '-'}</td>
                               <td className="px-2 py-2 text-center">{brand.reliability?.value ?? '-'}</td>
-                              <td className="px-2 py-2 text-center">{brand.key_items?.value ?? '-'}</td>
+                              {/* <td className="px-2 py-2 text-center">{brand.key_items?.value ?? '-'}</td> */}
                               <td className="px-2 py-2 text-right">{brand.total_pending_value?.value != null ? `$${brand.total_pending_value.value.toLocaleString()}` : '-'}</td>
                               <td className="px-2 py-2 text-right">{brand.total_ordered_value?.value != null ? `$${brand.total_ordered_value.value.toLocaleString()}` : '-'}</td>
                               <td className="px-2 py-2 text-right">{brand.total_consignment_on_way_value?.value != null ? `$${brand.total_consignment_on_way_value.value.toLocaleString()}` : '-'}</td>
                               <td className="px-2 py-2 text-right font-semibold text-success">{brand.item_materialization_score?.value ?? '-'}</td>
-                              <td className="px-2 py-2 text-right">{brand.shipment_time?.value ?? '-'}</td>
+                              {/* <td className="px-2 py-2 text-right">{brand.shipment_time?.value}</td> */}
                             </tr>
                           ))}
                         </tbody>

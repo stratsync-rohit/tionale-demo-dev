@@ -77,9 +77,8 @@ type BrandTableRow = {
 
 const KeyBadge = ({ k }: { k: string }) => (
   <span
-    className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-      k === "M" ? "bg-amber-100 text-amber-700" : "bg-blue-100 text-blue-700"
-    }`}
+    className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${k === "M" ? "bg-amber-100 text-amber-700" : "bg-blue-100 text-blue-700"
+      }`}
   >
     {k}
   </span>
@@ -113,6 +112,7 @@ const BrandPage = () => {
   const keyCustomersApiState = useSelector((state: RootState) => state.keyCustomersApi);
   const keySuppliersApiState = useSelector((state: RootState) => state.keySuppliersApi);
   const [expandedBrand, setExpandedBrand] = React.useState<string | null>(null);
+  const [expandedRow, setExpandedRow] = React.useState<number | null>(null);
 
   useEffect(() => {
     dispatch(fetchBrands());
@@ -149,7 +149,7 @@ const BrandPage = () => {
     return [];
   };
 
-  // Helper to get confirmed POs for a brand
+  
   const getConfirmedPos = (brand: string) => {
     if (confirmedPOsState.data.length > 0 && expandedBrand === brand) {
       return confirmedPOsState.data.map((po) => ({
@@ -164,7 +164,6 @@ const BrandPage = () => {
     return [];
   };
 
-  // Helper to get key customers for a brand
   const getKeyCustomers = (brand: string) => {
     if (keyCustomersApiState.data.length > 0 && expandedBrand === brand) {
       return keyCustomersApiState.data.map((c) => c.customer_code.value);
@@ -172,7 +171,6 @@ const BrandPage = () => {
     return [];
   };
 
-  // Helper to get key suppliers for a brand
   const getKeySuppliers = (brand: string) => {
     if (keySuppliersApiState.data.length > 0 && expandedBrand === brand) {
       return keySuppliersApiState.data.map((s) => s.supplier_code.value);
@@ -295,23 +293,20 @@ const BrandPage = () => {
                             <td className={`px-3 py-2 text-right ${!sku.poPipeline || sku.poPipeline === "None" ? "text-destructive" : ""}`}>
                               {sku.poPipeline ?? "None"}
                             </td>
-                            <td className={`px-3 py-2 text-right font-medium ${
-                              sku.ageLabel === "DEAD" ? "text-destructive" :
-                              sku.ageDays > 100 ? "text-destructive" :
-                              sku.ageDays > 60 ? "text-amber-600" : ""
-                            }`}>
+                            <td className={`px-3 py-2 text-right font-medium ${sku.ageLabel === "DEAD" ? "text-destructive" :
+                                sku.ageDays > 100 ? "text-destructive" :
+                                  sku.ageDays > 60 ? "text-amber-600" : ""
+                              }`}>
                               {sku.ageDays}d
                               {sku.ageLabel && (
                                 <span className="ml-1 text-[9px] font-bold">{sku.ageLabel}</span>
                               )}
                             </td>
                             <td className="px-3 py-2 text-right">
-                              <span className={`flex items-center justify-end gap-1 text-[11px] font-medium ${
-                                sku.status === "Alert" ? "text-destructive" : "text-amber-600"
-                              }`}>
-                                <span className={`h-1.5 w-1.5 rounded-full ${
-                                  sku.status === "Alert" ? "bg-destructive" : "bg-amber-500"
-                                }`} />
+                              <span className={`flex items-center justify-end gap-1 text-[11px] font-medium ${sku.status === "Alert" ? "text-destructive" : "text-amber-600"
+                                }`}>
+                                <span className={`h-1.5 w-1.5 rounded-full ${sku.status === "Alert" ? "bg-destructive" : "bg-amber-500"
+                                  }`} />
                                 {sku.status}
                               </span>
                             </td>
@@ -370,46 +365,78 @@ const BrandPage = () => {
 
               {/* COW DETAILS */}
               <div>
-                <SectionTitle icon={<Truck className="h-3 w-3" />}>
-                  COW Details
-                </SectionTitle>
-                <div className="overflow-x-auto rounded-lg border">
-                  <table className="w-full text-xs min-w-[580px]">
-                    <thead className="bg-muted text-muted-foreground">
-                      <tr>
-                        <th className="px-3 py-2 text-left font-medium">SKU</th>
-                        <th className="px-3 py-2 text-left font-medium">Description</th>
-                        <th className="px-3 py-2 text-left font-medium">Key</th>
-                        <th className="px-3 py-2 text-right font-medium">Units</th>
-                        <th className="px-3 py-2 text-right font-medium">Value</th>
-                        <th className="px-3 py-2 text-right font-medium">ETA</th>
-                        <th className="px-3 py-2 text-right font-medium">WH</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {item.cowDetails.length === 0 ? (
-                        <tr>
-                          <td colSpan={7} className="px-3 py-3 text-center text-muted-foreground">
-                            No COW details
-                          </td>
-                        </tr>
-                      ) : (
-                        item.cowDetails.map((cow, i) => (
-                          <tr key={i} className="border-t">
-                            <td className="px-3 py-2 font-semibold">{cow.sku}</td>
-                            <td className="px-3 py-2 text-muted-foreground">{cow.description}</td>
-                            <td className="px-3 py-2"><KeyBadge k={cow.key} /></td>
-                            <td className="px-3 py-2 text-right">{cow.units}</td>
-                            <td className="px-3 py-2 text-right">{cow.value}</td>
-                            <td className="px-3 py-2 text-right">{cow.eta}</td>
-                            <td className="px-3 py-2 text-right">{cow.wh}</td>
-                          </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+  <SectionTitle icon={<Truck className="h-3 w-3" />}>
+    COW Details
+  </SectionTitle>
+
+  <div className="overflow-x-auto rounded-lg border max-h-[260px]">
+    <table className="w-full text-[11px] table-fixed min-w-[580px]">
+
+      {/* Header */}
+      <thead className="bg-gray-50 text-gray-500 sticky top-0 z-10">
+        <tr>
+          <th className="px-2.5 py-1.5 text-left font-medium w-[90px]">SKU</th>
+          <th className="px-2.5 py-1.5 text-left font-medium w-[180px]">Description</th>
+          <th className="px-2.5 py-1.5 text-left font-medium w-[80px]">Key</th>
+          <th className="px-2.5 py-1.5 text-right font-medium w-[70px]">Units</th>
+          <th className="px-2.5 py-1.5 text-right font-medium w-[90px]">Value</th>
+          <th className="px-2.5 py-1.5 text-right font-medium w-[90px]">ETA</th>
+          <th className="px-2.5 py-1.5 text-right font-medium w-[60px]">WH</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {item.cowDetails.length === 0 ? (
+          <tr>
+            <td colSpan={7} className="px-3 py-3 text-center text-gray-400">
+              No COW details
+            </td>
+          </tr>
+        ) : (
+          item.cowDetails.map((cow, i) => (
+            <tr key={i} className="border-t hover:bg-gray-50 transition-colors">
+
+              {/* SKU */}
+              <td className="px-2.5 py-1.5 font-medium text-gray-800 whitespace-nowrap">
+                {cow.sku}
+              </td>
+
+              {/* Description (truncate only) */}
+              <td className="px-2.5 py-1.5 text-gray-600 truncate max-w-[180px]">
+                {cow.description}
+              </td>
+
+              {/* Key */}
+              <td className="px-2.5 py-1.5">
+                <KeyBadge k={cow.key} />
+              </td>
+
+              {/* Units */}
+              <td className="px-2.5 py-1.5 text-right tabular-nums text-gray-800">
+                {cow.units}
+              </td>
+
+              {/* Value */}
+              <td className="px-2.5 py-1.5 text-right tabular-nums text-gray-700">
+                {cow.value}
+              </td>
+
+              {/* ETA */}
+              <td className="px-2.5 py-1.5 text-right text-gray-800 whitespace-nowrap">
+                {cow.eta}
+              </td>
+
+              {/* WH */}
+              <td className="px-2.5 py-1.5 text-right text-gray-600">
+                {cow.wh}
+              </td>
+            </tr>
+          ))
+        )}
+      </tbody>
+    </table>
+  </div>
+</div>
 
               {/* CONFIRMED POs */}
               <div>
@@ -452,7 +479,7 @@ const BrandPage = () => {
                 </div>
               </div>
 
-              {/* KEY CUSTOMERS + KEY SUPPLIERS */}
+             {/* KEY CUSTOMERS + KEY SUPPLIERS */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="rounded-lg border p-3">
                   <SectionTitle icon={<Users className="h-3 w-3" />}>

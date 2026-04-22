@@ -48,4 +48,10 @@ export const fetchSupplierExpiringPos = async (supplierId: string) => {
   return res.data.data.data || [];
 };
 
+// Fetch expiring sales orders for a customer
+export const fetchCustomerExpiringSalesOrders = async (customerId: string) => {
+  const res = await api.get(`/customer/${customerId}/expiring_sales_orders`);
+  return res.data.data.data || [];
+};
+
 export default api;

@@ -31,6 +31,7 @@ import soExpiryBucketsReducer from "./slices/soExpiryBucketsSlice";
 import cowsArrivingReducer from "./slices/cowsArrivingSlice";
 import expiringSalesOrdersReducer from "./slices/expiringSalesOrdersSlice";
 import expiringPurchaseOrdersReducer from "./slices/expiringPurchaseOrdersSlice";
+import customerExpiringSalesOrdersReducer from "./slices/customerExpiringSalesOrdersSlice";
 
 
 const store = configureStore({
@@ -59,7 +60,8 @@ const store = configureStore({
     soExpiryBuckets: soExpiryBucketsReducer,
     cowsArriving: cowsArrivingReducer,
     expiringSalesOrders: expiringSalesOrdersReducer,
-    expiringPurchaseOrders: expiringPurchaseOrdersReducer
+    expiringPurchaseOrders: expiringPurchaseOrdersReducer,
+    customerExpiringSalesOrders: customerExpiringSalesOrdersReducer,
   },
 });
 
