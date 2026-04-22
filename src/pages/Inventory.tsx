@@ -426,13 +426,12 @@ const SAMPLE_ROWS: InventoryRow[] = [
 
 const KeyBadge = ({ k }: { k: KeyType }) => (
   <span
-    className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ${
-      k === "H"
-        ? "bg-emerald-100 text-emerald-700"
-        : k === "M"
-          ? "bg-amber-100 text-amber-700"
-          : "bg-slate-100 text-slate-500"
-    }`}
+    className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ${k === "H"
+      ? "bg-emerald-100 text-emerald-700"
+      : k === "M"
+        ? "bg-amber-100 text-amber-700"
+        : "bg-slate-100 text-slate-500"
+      }`}
   >
     {k}
   </span>
@@ -440,9 +439,8 @@ const KeyBadge = ({ k }: { k: KeyType }) => (
 
 const ScoreText = ({ v }: { v: number }) => (
   <span
-    className={`font-semibold ${
-      v >= 80 ? "text-emerald-600" : v >= 60 ? "text-amber-500" : "text-red-500"
-    }`}
+    className={`font-semibold ${v >= 80 ? "text-emerald-600" : v >= 60 ? "text-amber-500" : "text-red-500"
+      }`}
   >
     {v}
   </span>
@@ -450,13 +448,12 @@ const ScoreText = ({ v }: { v: number }) => (
 
 const BucketBadge = ({ label }: { label: string }) => (
   <span
-    className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
-      label.startsWith("0")
-        ? "bg-red-100 text-red-600"
-        : label.startsWith("30")
-          ? "bg-amber-100 text-amber-600"
-          : "bg-orange-100 text-orange-600"
-    }`}
+    className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${label.startsWith("0")
+      ? "bg-red-100 text-red-600"
+      : label.startsWith("30")
+        ? "bg-amber-100 text-amber-600"
+        : "bg-orange-100 text-orange-600"
+      }`}
   >
     {label}
   </span>
@@ -464,13 +461,12 @@ const BucketBadge = ({ label }: { label: string }) => (
 
 const ReliabilityText = ({ v }: { v: string }) => (
   <span
-    className={`font-semibold ${
-      v === "high"
-        ? "text-emerald-600"
-        : v === "medium"
-          ? "text-amber-500"
-          : "text-red-500"
-    }`}
+    className={`font-semibold ${v === "high"
+      ? "text-emerald-600"
+      : v === "medium"
+        ? "text-amber-500"
+        : "text-red-500"
+      }`}
   >
     {v}
   </span>
@@ -586,11 +582,10 @@ const ExpandedSkuPanel = ({ item }: { item: InventoryRow }) => {
                     (h) => (
                       <th
                         key={h}
-                        className={`pb-2 font-medium ${
-                          h === "To Cover"
-                            ? "text-right text-red-500"
-                            : "text-left"
-                        }`}
+                        className={`pb-2 font-medium ${h === "To Cover"
+                          ? "text-right text-red-500"
+                          : "text-left"
+                          }`}
                       >
                         {h}
                       </th>
@@ -677,9 +672,8 @@ const ExpandedSkuPanel = ({ item }: { item: InventoryRow }) => {
 
             <span className="text-muted-foreground">Cost Δ</span>
             <span
-              className={`font-medium ${
-                d.skuCostDelta >= 0 ? "text-amber-500" : "text-emerald-600"
-              }`}
+              className={`font-medium ${d.skuCostDelta >= 0 ? "text-amber-500" : "text-emerald-600"
+                }`}
             >
               {d.skuCostDelta >= 0 ? "+" : ""}
               {d.skuCostDelta}%
@@ -892,245 +886,221 @@ const InventoryPage = () => {
       </div>
 
       {/* KEY ITEMS — NEED INVENTORY */}
-      <div className="mb-5 rounded-2xl border border-red-200 bg-gradient-to-br from-red-50 to-white p-4 shadow-sm">
+      <div className="mb-4 rounded-xl border border-red-200 bg-red-50/60 p-3 shadow-sm">
+
         {/* Header */}
-        <div className="mb-3 flex items-center justify-between">
+        <div className="mb-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-100">
-              <AlertTriangle className="h-4 w-4 text-red-600" />
+            <div className="flex h-6 w-6 items-center justify-center rounded-md bg-red-100">
+              <AlertTriangle className="h-3 w-3 text-red-600" />
             </div>
-            <span className="text-sm font-semibold text-red-700 tracking-wide">
-              Key Items — Need Inventory
+            <span className="text-xs font-semibold text-red-700">
+              Key Items - Need Inventory
             </span>
           </div>
 
-          <div className="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-600">
+          <div className="rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-semibold text-red-600">
             {needItemsLoading ? "Loading..." : `${needItemsCount} at risk`}
           </div>
         </div>
 
         {/* Table */}
-        <div className="overflow-x-auto rounded-xl border border-gray-100">
-          <table className="w-full text-sm">
+        <div className="rounded-lg border border-gray-200 overflow-hidden">
+          <table className="w-full text-[11px] table-fixed">
+
             {/* Header */}
-            <thead className="bg-gray-50 text-gray-500 text-xs uppercase tracking-wide">
+            <thead className="bg-gray-100 text-gray-500 text-[10px] uppercase">
               <tr>
-                {[
-                  "SKU",
-                  "Description",
-                  "SiH",
-                  "COW",
-                  "PSO",
-                  "PPO",
-                  "Net Inv",
-                  "True Avail.",
-                ].map((h) => (
-                  <th
-                    key={h}
-                    className={`px-3 py-2 font-semibold ${
-                      h === "Net Inv" ? "text-right text-red-500" : "text-left"
-                    }`}
-                  >
-                    {h}
-                  </th>
-                ))}
+                <th className="px-2.5 py-1.5 text-left w-[90px]">SKU</th>
+                <th className="px-2.5 py-1.5 text-left w-[180px]">Description</th>
+                <th className="px-2.5 py-1.5 text-left w-[60px]">SIH</th>
+                {/* <th className="px-2.5 py-1.5 text-right w-[60px]">COW</th> */}
+                <th className="px-2.5 py-1.5 text-left w-[60px]">PSO</th>
+                {/* <th className="px-2.5 py-1.5 text-right w-[60px]">PPO</th> */}
+                <th className="px-2.5 py-1.5 text-center w-[90px] text-red-500">
+                  NET INV
+                </th>
+                <th className="px-2.5 py-1.5 text-right w-[100px]">
+                  TRUE AVAIL.
+                </th>
               </tr>
             </thead>
 
             {/* Body */}
             <tbody className="divide-y">
-              {/* Loading */}
-              {needItemsLoading && (
-                <tr>
-                  <td colSpan={8} className="py-4 text-center text-gray-500">
-                    Loading inventory data...
-                  </td>
-                </tr>
-              )}
 
-              {/* Error */}
-              {needItemsError && (
-                <tr>
-                  <td
-                    colSpan={8}
-                    className="py-4 text-center text-red-500 font-medium"
-                  >
-                    {needItemsError}
-                  </td>
-                </tr>
-              )}
-
-              {/* Empty */}
-              {!needItemsLoading &&
-                !needItemsError &&
-                needItems.length === 0 && (
-                  <tr>
-                    <td colSpan={8} className="py-4 text-center text-gray-400">
-                      ✅ No items at risk
-                    </td>
-                  </tr>
-                )}
-
-              {/* Data */}
               {needItems.map((item, idx) => (
-                <tr key={item.sku + idx} className="hover:bg-red-50 transition">
-                  <td className="px-3 py-2 font-semibold text-gray-800">
+                <tr key={item.sku + idx} className="hover:bg-red-50/40 transition">
+
+                  {/* SKU */}
+                  <td className="px-2.5 py-1.5 font-medium text-gray-800 whitespace-nowrap">
                     {item.sku}
                   </td>
 
-                  <td className="px-3 py-2 text-gray-500 max-w-[200px] truncate">
+                  {/* Description */}
+                  <td className="px-2.5 py-1.5 text-gray-600 truncate max-w-[180px]">
                     {item.description}
                   </td>
 
-                  <td className="px-3 py-2">{item.sih}</td>
+                  {/* Numbers (ALL RIGHT + tabular) */}
+                  <td className="px-2.5 py-1.5 text-left tabular-nums text-gray-800">
+                    {item.sih}
+                  </td>
 
-                  <td className="px-3 py-2">
+                  {/* <td className="px-2.5 py-1.5 text-right tabular-nums text-gray-800">
                     {item.cow === 0 ? "—" : item.cow}
+                  </td> */}
+
+                  <td className="px-2.5 py-1.5 text-left tabular-nums text-gray-800">
+                    {item.pso}
                   </td>
 
-                  <td className="px-3 py-2">{item.pso}</td>
-
-                  <td className="px-3 py-2">
+                  {/* <td className="px-2.5 py-1.5 text-right tabular-nums text-gray-800">
                     {item.ppo === 0 ? "—" : item.ppo}
-                  </td>
+                  </td> */}
 
-                  {/* Net Inventory Highlight */}
-                  <td className="px-3 py-2 text-right">
-                    <span className="rounded-md bg-red-100 px-2 py-1 text-xs font-bold text-red-600">
+                  {/* Net Inv */}
+                  <td className="px-2.5 py-1.5 text-center">
+                    <span className="inline-block min-w-[60px] text-center rounded px-1.5 py-0.5 text-[10px] font-bold text-red-600">
                       {item.netInv}
                     </span>
                   </td>
 
                   {/* True Available */}
-                  <td className="px-3 py-2 font-medium text-gray-700">
+                  <td className="px-2.5 py-1.5 text-right tabular-nums font-medium text-gray-700">
                     {item.netInv}
                   </td>
+
                 </tr>
               ))}
+
             </tbody>
           </table>
         </div>
       </div>
 
-      {/* TO COVER / BUY */}
-      <div className="mb-5 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-4 shadow-sm">
-        {/* Header */}
-        <div className="mb-3 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-100">
-              <TrendingUp className="h-4 w-4 text-amber-600" />
-            </div>
-            <span className="text-sm font-semibold text-amber-700 tracking-wide">
-              To Cover / Buy — SKU Breakdown
+
+      <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50/60 p-3 shadow-sm">
+
+{/* Header */}
+<div className="mb-2 flex items-center justify-between">
+  <div className="flex items-center gap-2">
+    <div className="flex h-6 w-6 items-center justify-center rounded-md bg-amber-100">
+      <TrendingUp className="h-3 w-3 text-amber-600" />
+    </div>
+    <span className="text-xs font-semibold text-amber-700">
+      To Cover / Buy — SKU Breakdown
+    </span>
+  </div>
+
+  <div className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700">
+    {toCoverLoading ? "Loading..." : `${toCoverItems.length} items`}
+  </div>
+</div>
+
+{/* Table */}
+<div className="rounded-lg border border-gray-200 overflow-hidden">
+  <table className="w-full text-[11px] table-fixed">
+
+    {/* Header */}
+    <thead className="bg-gray-100 text-gray-500 text-[10px] uppercase">
+      <tr>
+        <th className="px-2.5 py-1.5 text-left w-[90px]">SKU</th>
+        <th className="px-2.5 py-1.5 text-left w-[180px]">Description</th>
+        <th className="px-2.5 py-1.5 text-left w-[100px]">Bucket</th>
+        <th className="px-2.5 py-1.5 text-right w-[60px]">PSO</th>
+        <th className="px-2.5 py-1.5 text-right w-[60px]">SIH</th>
+        <th className="px-2.5 py-1.5 text-right w-[60px]">COW</th>
+        <th className="px-2.5 py-1.5 text-right w-[90px] text-red-500">
+          TO COVER
+        </th>
+        <th className="px-2.5 py-1.5 text-right w-[100px]">
+          PENDING SOs
+        </th>
+      </tr>
+    </thead>
+
+    {/* Body */}
+    <tbody className="divide-y">
+
+      {toCoverLoading && (
+        <tr>
+          <td colSpan={8} className="py-3 text-center text-gray-500 text-[11px]">
+            Loading data...
+          </td>
+        </tr>
+      )}
+
+      {toCoverError && (
+        <tr>
+          <td colSpan={8} className="py-3 text-center text-red-500 text-[11px] font-medium">
+            {toCoverError}
+          </td>
+        </tr>
+      )}
+
+      {!toCoverLoading &&
+        !toCoverError &&
+        toCoverItems.length === 0 && (
+          <tr>
+            <td colSpan={8} className="py-3 text-center text-gray-400 text-[11px]">
+              No items to cover
+            </td>
+          </tr>
+        )}
+
+      {toCoverItems.map((row: any, i: number) => (
+        <tr key={i} className="hover:bg-amber-50/40 transition">
+
+          {/* SKU */}
+          <td className="px-2.5 py-1.5 font-medium text-gray-800 whitespace-nowrap">
+            {row.sku || "—"}
+          </td>
+
+          {/* Description */}
+          <td className="px-2.5 py-1.5 text-gray-600 truncate max-w-[180px]">
+            {row.description || "—"}
+          </td>
+
+          {/* Bucket */}
+          <td className="px-2.5 py-1.5">
+            <span className="inline-block min-w-[80px] text-center rounded px-1.5 py-0.5 text-[10px] font-medium bg-amber-100 text-amber-700">
+              {row.bucket || "—"}
             </span>
-          </div>
+          </td>
 
-          <div className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">
-            {toCoverLoading ? "Loading..." : `${toCoverItems.length} items`}
-          </div>
-        </div>
+          {/* Numbers (aligned perfectly) */}
+          <td className="px-2.5 py-1.5 text-right tabular-nums">
+            {row.pso ?? "—"}
+          </td>
 
-        {/* Table */}
-        <div className="overflow-x-auto rounded-xl border border-gray-100">
-          <table className="w-full text-sm">
-            {/* Head */}
-            <thead className="bg-gray-50 text-gray-500 text-xs uppercase tracking-wide">
-              <tr>
-                {[
-                  "SKU",
-                  "Description",
-                  "Bucket",
-                  "PSO",
-                  "SiH",
-                  "COW",
-                  "To Cover",
-                  "Pending SOs",
-                ].map((h) => (
-                  <th
-                    key={h}
-                    className={`px-3 py-2 font-semibold ${
-                      h === "To Cover" ? "text-right text-red-500" : "text-left"
-                    }`}
-                  >
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
+          <td className="px-2.5 py-1.5 text-right tabular-nums">
+            {row.sih ?? "—"}
+          </td>
 
-            {/* Body */}
-            <tbody className="divide-y">
-              {/* Loading */}
-              {toCoverLoading && (
-                <tr>
-                  <td colSpan={8} className="py-4 text-center text-gray-500">
-                    Loading data...
-                  </td>
-                </tr>
-              )}
+          <td className="px-2.5 py-1.5 text-right tabular-nums">
+            {row.cow ?? "—"}
+          </td>
 
-              {/* Error */}
-              {toCoverError && (
-                <tr>
-                  <td
-                    colSpan={8}
-                    className="py-4 text-center text-red-500 font-medium"
-                  >
-                    {toCoverError}
-                  </td>
-                </tr>
-              )}
+          {/* To Cover */}
+          <td className="px-2.5 py-1.5 text-right">
+            <span className="inline-block min-w-[70px] text-center rounded px-1.5 py-0.5 text-[10px] font-bold bg-red-100 text-red-600">
+              {row.to_cover ?? "—"}
+            </span>
+          </td>
 
-              {/* Empty */}
-              {!toCoverLoading &&
-                !toCoverError &&
-                toCoverItems.length === 0 && (
-                  <tr>
-                    <td colSpan={8} className="py-4 text-center text-gray-400">
-                      No items to cover
-                    </td>
-                  </tr>
-                )}
+          {/* Pending SO */}
+          <td className="px-2.5 py-1.5 text-right tabular-nums text-gray-700">
+            {row.pending_so || "—"}
+          </td>
 
-              {/* Data Rows */}
-              {toCoverItems.map((row: any, i: number) => (
-                <tr key={i} className="hover:bg-amber-50 transition">
-                  <td className="px-3 py-2 font-semibold text-gray-800">
-                    {row.sku || "—"}
-                  </td>
+        </tr>
+      ))}
 
-                  <td className="px-3 py-2 text-gray-500 max-w-[200px] truncate">
-                    {row.description || "—"}
-                  </td>
-
-                  {/* Bucket Badge */}
-                  <td className="px-3 py-2">
-                    <span className="rounded-md bg-amber-100 px-2 py-1 text-xs font-medium text-amber-700">
-                      {row.bucket || "—"}
-                    </span>
-                  </td>
-
-                  <td className="px-3 py-2">{row.pso ?? "—"}</td>
-                  <td className="px-3 py-2">{row.sih ?? "—"}</td>
-                  <td className="px-3 py-2">{row.cow ?? "—"}</td>
-
-                  {/* To Cover Highlight */}
-                  <td className="px-3 py-2 text-right">
-                    <span className="rounded-md bg-red-100 px-2 py-1 text-xs font-bold text-red-600">
-                      {row.to_cover ?? "—"}
-                    </span>
-                  </td>
-
-                  {/* Pending SO */}
-                  <td className="px-3 py-2 font-medium text-gray-700">
-                    {row.pending_so || "—"}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+    </tbody>
+  </table>
+</div>
+</div>
 
       {/* Filters */}
       <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -1174,7 +1144,7 @@ const InventoryPage = () => {
         </span>
       </div>
 
-     <InventoryTable />
+      <InventoryTable />
     </div>
   );
 };
