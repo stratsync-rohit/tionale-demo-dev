@@ -238,7 +238,7 @@ const Summary = () => {
                           </td>
 
                           <td className="px-2.5 py-1.5 text-left text-gray-800 bg-white tabular-nums">
-                            {row.quantity?.value}
+                         {row.quantity?.value}
                           </td>
 
                           <td
